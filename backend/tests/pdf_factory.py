@@ -17,7 +17,9 @@ def make_pdf(pages: list[list[str]]) -> bytes:
 
     catalog = add(b"")  # filled in once the page tree number is known
     page_tree = add(b"")
-    font = add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    # WinAnsiEncoding covers the Latin-1 and Windows-1252 characters that legacy Bijoy
+    # Bangla text is made of (such as "‡", "¨" and "©").
+    font = add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
 
     page_ids = []
     for lines in pages:
@@ -25,7 +27,7 @@ def make_pdf(pages: list[list[str]]) -> bytes:
         for line in lines:
             ops.append(f"({_escape(line)}) Tj T*")
         ops.append("ET")
-        stream = "\n".join(ops).encode("latin-1")
+        stream = "\n".join(ops).encode("cp1252")
         content = add(b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream")
         page_ids.append(
             add(
@@ -88,4 +90,19 @@ CIRCULAR_PAGES = [
         "This circular comes into force with immediate effect.",
         "Page 3 of 3",
     ],
+]
+
+
+# Lines from Bangladesh Bank FEPD-1 Circular No. 17 (2026), typed in a Bijoy font, as
+# a PDF text extractor returns them. Converted, they read as Bangla about export
+# incentives for rice and potatoes.
+BIJOY_PAGES = [
+    [
+        "evsjv‡`k e¨vsK",
+        "cÖavb Kvh©vjq",
+        "2026-2027 A_©eQ‡i ißvwbi wecix‡Z ißvwb cÖ‡Yv`bv/bM` mnvqZv cÖ`vb|",
+        "12. Avjy ißvwb Lv‡Z ißvwb cÖ‡Yv`bv 10.00",
+        "38. Pvj ißvwb‡Z ißvwb cÖ‡Yv`bv 3.00",
+        "24. Active Pharmaceuticals Ingredients (API) ißvwbi wecix‡Z ißvwb cÖ‡Yv`bv 5.00",
+    ]
 ]
