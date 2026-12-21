@@ -151,7 +151,8 @@ checking in a real deployment are listed at the end.
   and `frontend/package.json`, with lock files (`uv.lock`, `package-lock.json`)
   recording hashes.
 - Unused-package review: `@vitest/coverage-v8` was unused and has been removed.
-  Python packages with no direct import are used indirectly and kept: uvicorn (the
+  `bijoy-unicode` was added in this round for legacy Bangla fonts and reviewed first
+  (see residual risks). Python packages with no direct import are used indirectly and kept: uvicorn (the
   server), psycopg (the SQLAlchemy driver), email-validator (Pydantic `EmailStr`),
   python-multipart (uploads) and tzdata (time zones in slim images). The npm tool's
   report of Tailwind packages as unused is a false positive (they are loaded from CSS
@@ -168,7 +169,9 @@ checking in a real deployment are listed at the end.
   Tested with a malicious PDF and a simulated compromised model
   (`tests/test_prompt_injection.py`).
 - **Untrusted PDFs** are parsed in a separate process with time, memory and CPU limits
-  (tested with a parser that hangs and one that exhausts memory).
+  (tested with a parser that hangs and one that exhausts memory). Legacy Bangla
+  conversion, done by the third-party `bijoy-unicode` package, runs in that same
+  process, so its handling of untrusted text is under the same limits.
 - **Sessions** are random 256-bit tokens stored only as hashes, in `HttpOnly`,
   `Secure`, `SameSite=Lax` cookies; logout revokes them on the server. Passwords use
   Argon2id; failed logins do not reveal whether an account exists.
@@ -186,6 +189,11 @@ checking in a real deployment are listed at the end.
   authentication and self-service account deletion.
 - **No malware scanning of uploads.** Files are never executed or served, which limits
   the risk; a scanner such as ClamAV could be added in the worker.
+- **A young dependency.** `bijoy-unicode` (added for legacy Bangla fonts) is new and has
+  a single maintainer. It was reviewed before adoption (MIT licence; imports only `re`,
+  `math` and `base64`, the last to decode a built-in data table; no file, network or
+  process access), is pinned to an exact version with its hash in `uv.lock`, and runs
+  sandboxed. Review its source again before any upgrade.
 - **Fixed-window rate limits** allow a burst at window boundaries; acceptable at this
   scale.
 - **The `server: uvicorn` header** appears only when uvicorn is started by hand; the
