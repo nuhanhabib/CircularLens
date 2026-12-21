@@ -24,9 +24,19 @@ files with placeholder values and nothing else; `.env` and `.env.*` are git-igno
 | `UPLOAD_MAX_ATTEMPTS` / `UPLOAD_WINDOW_SECONDS` | no | `30` / `3600` | Uploads allowed per user within the window. |
 | `PARSE_TIMEOUT_SECONDS` | no | `90` | Wall-clock limit for reading one PDF. The parser runs in a child process that is killed at this limit. |
 | `PARSE_MEMORY_MB` | no | `768` | Memory limit of the parser process. |
-| `EMBEDDING_PROVIDER` | no | `gemini` if `GEMINI_API_KEY` is set, else `fake` | `gemini` or `fake`. `fake` gives deterministic offline vectors for tests and local work, with no semantic quality. Production requires `gemini`. |
-| `GEMINI_API_KEY` | production | | Google Gemini API key, from https://aistudio.google.com/apikey. Needed by whichever process runs the worker. |
+| `LLM_PROVIDER` | no | `gemini` if `GEMINI_API_KEY` is set, else `fake` | `gemini` or `fake`, for both embeddings and answers. `fake` is a deterministic offline stand-in for tests and local work: hashed word vectors and extractive answers, with no real language understanding. Production requires `gemini`. |
+| `GEMINI_API_KEY` | production | | Google Gemini API key, from https://aistudio.google.com/apikey. Needed by the API (answers, question embeddings) and the worker (document embeddings). |
 | `GEMINI_EMBEDDING_MODEL` | no | `gemini-embedding-001` | Embedding model. Vectors are stored at 768 dimensions; switching models means re-processing documents. |
+| `GEMINI_ANSWER_MODEL` | no | `gemini-3.1-flash-lite` | Model that writes answers. It must support structured JSON output. |
+| `GEMINI_TIMEOUT_SECONDS` | no | `60` | Timeout for one answer request. |
+| `EMBEDDING_PRICE_PER_MTOK` | no | `0.15` | USD per million embedding tokens, for cost estimates. |
+| `ANSWER_INPUT_PRICE_PER_MTOK` / `ANSWER_OUTPUT_PRICE_PER_MTOK` | no | `0.25` / `1.50` | USD per million input and output tokens of the answer model. Update them when changing `GEMINI_ANSWER_MODEL`. |
+| `DAILY_TOKEN_LIMIT` | no | `200000` | Tokens (answer input and output plus embeddings, including document uploads) a user may use per day before questions are refused. |
+| `USAGE_TIMEZONE` | no | `Asia/Dhaka` | Time zone whose midnight starts a new usage day. |
+| `QUESTION_MAX_ATTEMPTS` / `QUESTION_WINDOW_SECONDS` | no | `20` / `60` | Questions allowed per user within the window. |
+| `MAX_QUESTION_CHARS` | no | `1000` | Longest accepted question. |
+| `RETRIEVAL_CANDIDATES` | no | `30` | Passages taken from each of the vector and full-text searches before merging. |
+| `ANSWER_PASSAGES` | no | `8` | Passages sent to the answer model after re-ranking. |
 | `EMBEDDING_BATCH_SIZE` | no | `50` | Chunks per embedding request (1 to 100). |
 | `WORKER_IN_PROCESS` | no | `false` | Run the ingestion worker inside the API process. Use on hosts without free background workers (Render's free tier). Otherwise run `python -m app.worker` as its own service. |
 | `WORKER_SWEEP_SECONDS` | no | `900` | How often an idle worker checks the queue without a wake-up signal. Longer values let a serverless database (Neon) suspend when idle. |
@@ -68,3 +78,4 @@ The worker (`python -m app.worker`) reads the same variables as the API; it need
 | `TEST_REDIS_URL` | `redis://127.0.0.1:6379/15` | Flushed after every test; use a dedicated database number. |
 | `E2E_BASE_URL` | `http://localhost:3000` | Where Playwright points. |
 | `PLAYWRIGHT_CHROMIUM_PATH` | | Optional path to a locally installed Chrome or Chromium. |
+| `RUN_LIVE_TESTS` | | Set to `1`, with `GEMINI_API_KEY`, to run the test that sends a prompt-injection document to the real Gemini API. |
