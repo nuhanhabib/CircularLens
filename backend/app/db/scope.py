@@ -18,7 +18,8 @@ from sqlalchemy.orm import Session, SessionTransaction
 _SCOPE_KEY = "rls_scope"
 _SET_SCOPE_SQL = (
     "SELECT set_config('app.user_id', %(user_id)s, true), "
-    "set_config('app.worker', %(worker)s, true)"
+    "set_config('app.worker', %(worker)s, true), "
+    "set_config('app.usage_admin', %(usage_admin)s, true)"
 )
 
 
@@ -26,11 +27,14 @@ _SET_SCOPE_SQL = (
 class RlsScope:
     user_id: uuid.UUID | None = None
     worker: bool = False
+    # Read access to every user's usage totals (and nothing else), for admins.
+    usage_admin: bool = False
 
     def params(self) -> dict[str, str]:
         return {
             "user_id": str(self.user_id) if self.user_id else "",
             "worker": "on" if self.worker else "off",
+            "usage_admin": "on" if self.usage_admin else "off",
         }
 
 
@@ -53,7 +57,8 @@ async def apply_scope(db: AsyncSession, scope: RlsScope) -> None:
         await db.execute(
             text(
                 "SELECT set_config('app.user_id', :user_id, true), "
-                "set_config('app.worker', :worker, true)"
+                "set_config('app.worker', :worker, true), "
+                "set_config('app.usage_admin', :usage_admin, true)"
             ),
             params,
         )
@@ -61,6 +66,12 @@ async def apply_scope(db: AsyncSession, scope: RlsScope) -> None:
 
 async def scope_to_user(db: AsyncSession, user_id: uuid.UUID) -> None:
     await apply_scope(db, RlsScope(user_id=user_id))
+
+
+async def scope_to_usage_admin(db: AsyncSession, admin_id: uuid.UUID) -> None:
+    """The admin's own rows, plus read access to all usage totals. Callers must have
+    checked that the user is an admin."""
+    await apply_scope(db, RlsScope(user_id=admin_id, usage_admin=True))
 
 
 async def scope_to_worker(db: AsyncSession) -> None:

@@ -43,7 +43,11 @@ test("regular users cannot use the admin area", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Admin" })).toHaveCount(0);
 
   await page.goto("/admin");
-  await expect(page.getByRole("main").getByRole("alert")).toHaveText("Admin access required");
+  // Both admin sections (usage and users) are refused by the API.
+  const alerts = page.getByRole("main").getByRole("alert");
+  await expect(alerts).toHaveCount(2);
+  await expect(alerts.first()).toHaveText("Admin access required");
+  await expect(page.getByText("alice@example.com")).toHaveCount(0);
 });
 
 test("pages are served with a nonce-based CSP", async ({ page }) => {

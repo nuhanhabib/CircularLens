@@ -1,0 +1,61 @@
+{
+  "description": "Public documents used by the evaluation. They are not stored in the repository: run `python -m eval.fetch` to download them into eval/documents and verify each file's SHA-256.",
+  "documents": [
+    {
+      "file": "bb-fe-circular-04-2025.pdf",
+      "title": "Bangladesh Bank FE Circular No. 04 (13 January 2025): Agent's Retention Quota accounts",
+      "url": "https://www.bb.org.bd/mediaroom/circulars/fepd/jan132025fepd04e.pdf",
+      "sha256": "40282f2d399b458c09518c99b962be47dc9df319a3e028c0dc8c99a43ed66cb2",
+      "language": "en"
+    },
+    {
+      "file": "bb-fe-circular-17-2025.pdf",
+      "title": "Bangladesh Bank FE Circular No. 17 (12 May 2025): foreign exchange for treatment abroad",
+      "url": "https://www.bb.org.bd/mediaroom/circulars/fepd/may122025fepd17e.pdf",
+      "sha256": "eb87731ffdc33a8f2f239dc30ae0b52fa903ecf4c5676b9bd6ab05e64b13d72c",
+      "language": "en"
+    },
+    {
+      "file": "bb-fe-circular-27-2025.pdf",
+      "title": "Bangladesh Bank FE Circular No. 27 (3 July 2025): OBU deposits as collateral",
+      "url": "https://www.bb.org.bd/mediaroom/circulars/fepd/jul032025fepd27e.pdf",
+      "sha256": "53cbb473c3b8084c452875ae2b4012314f4dc7b14c18398176ff61c56d21b757",
+      "language": "en"
+    },
+    {
+      "file": "bb-fe-circular-34-2025.pdf",
+      "title": "Bangladesh Bank FE Circular No. 34 (2 September 2025): loans, overdrafts, guarantees and external borrowing (27 pages)",
+      "url": "https://www.bb.org.bd/mediaroom/circulars/fepd/sep022025fepd34e.pdf",
+      "sha256": "c418df1d5c2aa393253f2eecaed85c91302b1118907d0cb03362b71d65f967ea",
+      "language": "en"
+    },
+    {
+      "file": "bb-fe-circular-37-2025.pdf",
+      "title": "Bangladesh Bank FE Circular No. 37 (30 September 2025): outward remittances on current account (122 pages)",
+      "url": "https://www.bb.org.bd/mediaroom/circulars/fepd/sep302025fepd37e.pdf",
+      "sha256": "5fe58721348bd68b3ad80e2a7325f2737a5ac05753f6e0a3c4fa5605d9066d8c",
+      "language": "en"
+    },
+    {
+      "file": "nbr-income-tax-at-a-glance.pdf",
+      "title": "National Board of Revenue: Income Tax at a Glance (33 pages)",
+      "url": "https://nbr.gov.bd/uploads/publications/107.pdf",
+      "sha256": "aa53aae556a6d8e8ffd177235ec1158cd4773b472c83f9f68451c7cf8f7d5fa1",
+      "language": "en"
+    },
+    {
+      "file": "bb-fepd1-circular-17-2026-bn.pdf",
+      "title": "Bangladesh Bank FEPD-1 Circular No. 17 (2026): export incentives for FY 2026-27 (Bangla, legacy Bijoy font)",
+      "url": "https://www.bb.org.bd/mediaroom/circulars/fepd/jul052026fepd-117.pdf",
+      "sha256": "a4503062c14046a360a8a6757d529002450782abc50a2eaaf9ee40c2338ab921",
+      "language": "bn-bijoy"
+    },
+    {
+      "file": "bb-brpd-circular-02-2025-bn.pdf",
+      "title": "Bangladesh Bank BRPD Circular No. 02 (16 January 2025) (Bangla, legacy Bijoy font; included as a distractor)",
+      "url": "https://www.bb.org.bd/mediaroom/circulars/brpd/jan162025brpd02.pdf",
+      "sha256": "8173621b7686b850e19c7283ac356e9f51ff0be5d5c81824e6975954b612bdb5",
+      "language": "bn-bijoy"
+    }
+  ]
+}

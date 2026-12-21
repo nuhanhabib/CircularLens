@@ -108,6 +108,11 @@ class IngestionPipeline:
             await self._mark_failed(job, GAVE_UP_MESSAGE)
             return True
 
+        await self.process(job)
+        return True
+
+    async def process(self, job: ClaimedJob) -> None:
+        """Process one document, recording failure on the document itself."""
         try:
             await self._process(job)
         except IngestionFailure as exc:
@@ -115,7 +120,6 @@ class IngestionPipeline:
         except Exception:
             logger.exception("ingestion crashed for document %s", job.document_id)
             await self._mark_failed(job, UNEXPECTED_MESSAGE)
-        return True
 
     async def _process(self, job: ClaimedJob) -> None:
         data = await self._load_file(job)

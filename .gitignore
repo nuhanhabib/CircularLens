@@ -38,3 +38,6 @@ backups/
 .idea/
 .vscode/
 .DS_Store
+
+# Evaluation documents are downloaded by `python -m eval.fetch`, not committed
+backend/eval/documents/
