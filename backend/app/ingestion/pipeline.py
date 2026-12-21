@@ -22,6 +22,7 @@ from app.ingestion.pdf import ParseLimits, PdfError, extract_pages
 from app.ingestion.text import clean_pages
 from app.llm.embeddings import EmbeddingError, EmbeddingProvider
 from app.models import Chunk, Document, DocumentFile, DocumentPage, DocumentStatus
+from app.services.usage import TokenUsage, estimate_tokens, record_usage
 
 logger = logging.getLogger(__name__)
 
@@ -162,6 +163,10 @@ class IngestionPipeline:
             document.chunk_count = len(chunks)
             document.embedding_model = self._embedder.model_name
             document.processed_at = datetime.now(UTC)
+            embedded_tokens = result.input_tokens or sum(estimate_tokens(c.content) for c in chunks)
+            await record_usage(
+                db, self._settings, job.user_id, TokenUsage(embedding_tokens=embedded_tokens)
+            )
             await db.commit()
         logger.info(
             "document %s ready: %d pages, %d chunks", job.document_id, len(pages), len(chunks)
