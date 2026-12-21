@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: {
     agentUpgrade: false,
+    // The proxy buffers request bodies up to this size and silently truncates the
+    // rest, so it must exceed the API's upload limit (MAX_UPLOAD_MB, default 10).
+    proxyClientMaxBodySize: "11mb",
   },
   turbopack: {
     rules: {
