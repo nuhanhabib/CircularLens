@@ -1,0 +1,39 @@
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
+
+# Runtime data never belongs in the repository
+uploads/
+storage/
+*.log
+*.dump
+*.sql.gz
+backups/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
