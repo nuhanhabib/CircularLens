@@ -9,7 +9,7 @@ import uuid
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Document, DocumentFile, DocumentStatus, User
+from app.models import Document, DocumentFile, DocumentPage, DocumentStatus, User
 
 _UNSAFE_FILENAME_CHARS = re.compile(r"[\x00-\x1f\x7f/\\]")
 MAX_FILENAME_LENGTH = 200
@@ -97,3 +97,15 @@ async def requeue_document(db: AsyncSession, user: User, document_id: uuid.UUID)
     document.attempts = 0
     await db.flush()
     return document
+
+
+async def get_page_text(
+    db: AsyncSession, user: User, document_id: uuid.UUID, page_number: int
+) -> str | None:
+    return await db.scalar(
+        select(DocumentPage.text).where(
+            DocumentPage.document_id == document_id,
+            DocumentPage.page_number == page_number,
+            DocumentPage.user_id == user.id,
+        )
+    )

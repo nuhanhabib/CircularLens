@@ -18,7 +18,7 @@ describe("safeRedirectPath", () => {
     "/\\evil.example",
     "javascript:alert(1)",
   ])("falls back for unsafe value %s", (input) => {
-    expect(safeRedirectPath(input)).toBe("/documents");
+    expect(safeRedirectPath(input)).toBe("/chat");
   });
 });
 

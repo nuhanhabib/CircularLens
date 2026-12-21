@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export const SESSION_COOKIE = "cl_session";
 
-const PROTECTED_PREFIXES = ["/documents", "/admin"];
+const PROTECTED_PREFIXES = ["/chat", "/documents", "/admin"];
 
 export function buildContentSecurityPolicy(nonce: string, isDev: boolean): string {
   return [

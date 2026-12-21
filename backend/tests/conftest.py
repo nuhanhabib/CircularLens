@@ -28,8 +28,9 @@ os.environ["FRONTEND_ORIGIN"] = "http://localhost:3000"
 os.environ["COOKIE_SECURE"] = "false"
 os.environ["LOGIN_MAX_ATTEMPTS"] = "5"
 os.environ["UPLOAD_MAX_ATTEMPTS"] = "5"
+os.environ["QUESTION_MAX_ATTEMPTS"] = "5"
 os.environ["MAX_UPLOAD_MB"] = "1"
-os.environ["EMBEDDING_PROVIDER"] = "fake"
+os.environ["LLM_PROVIDER"] = "fake"
 os.environ["PARSE_TIMEOUT_SECONDS"] = "20"
 for _name in ("PROXY_SHARED_SECRET", "GEMINI_API_KEY", "WORKER_IN_PROCESS"):
     os.environ.pop(_name, None)
@@ -192,3 +193,35 @@ async def upload(
 async def drain(pipeline) -> None:  # type: ignore[no-untyped-def]
     while await pipeline.run_once():
         pass
+
+
+class ScriptedAnswerProvider:
+    """Returns prepared model outputs in order, and records what it was sent."""
+
+    model_name = "scripted"
+
+    def __init__(self, *outputs: str) -> None:
+        self._outputs = list(outputs)
+        self.prompts: list[str] = []
+        self.systems: list[str] = []
+
+    async def generate_json(self, system, prompt, schema):  # type: ignore[no-untyped-def]
+        from app.llm.answers import GenerationResult
+
+        self.systems.append(system)
+        self.prompts.append(prompt)
+        return GenerationResult(self._outputs.pop(0), input_tokens=1000, output_tokens=100)
+
+
+def use_answer_provider(app, provider) -> None:  # type: ignore[no-untyped-def]
+    from app.answering.service import AnswerService
+    from app.core.config import get_settings
+    from app.llm.embeddings import FakeEmbeddingProvider
+
+    app.state.answer_service = AnswerService(get_settings(), FakeEmbeddingProvider(), provider)
+
+
+async def ask(client: AsyncClient, question: str, expect: int = 200, **extra: object) -> dict:  # type: ignore[type-arg]
+    response = await client.post("/api/chat", json={"question": question, **extra})
+    assert response.status_code == expect, response.text
+    return response.json()  # type: ignore[no-any-return]

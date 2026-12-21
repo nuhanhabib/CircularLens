@@ -10,7 +10,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from redis.asyncio import Redis
 
-from app.api.routes import admin, auth, documents, health
+from app.answering.service import AnswerService
+from app.api.routes import admin, auth, chat, documents, health
 from app.core.body_limit import BodySizeLimitMiddleware
 from app.core.config import Settings, get_settings
 from app.core.middleware import (
@@ -19,6 +20,8 @@ from app.core.middleware import (
     SecurityHeadersMiddleware,
 )
 from app.db.session import get_engine
+from app.llm.answers import build_answer_provider
+from app.llm.embeddings import build_embedding_provider
 from app.worker import IngestionWorker, worker_redis
 
 JSON_BODY_LIMIT = 64 * 1024
@@ -85,9 +88,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_production)
 
     app.state.settings = settings
+    app.state.answer_service = AnswerService(
+        settings, build_embedding_provider(settings), build_answer_provider(settings)
+    )
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
-    for router in (health.router, auth.router, admin.router, documents.router):
+    for router in (health.router, auth.router, admin.router, documents.router, chat.router):
         app.include_router(router, prefix="/api")
     return app
 

@@ -4,9 +4,9 @@ Ask questions about your own PDF documents (Bangladesh Bank circulars, NBR tax n
 company policies) in English or Bangla, and get answers that cite the exact page and
 passage they came from.
 
-> Status: Phases 1 and 2 of 4 are complete: authentication, CI, and the ingestion
-> pipeline (upload, parsing, chunking, embedding, status tracking). Retrieval,
-> answering and evaluation follow; sections marked *Planned* describe that work.
+> Status: Phases 1 to 3 of 4 are complete: authentication, ingestion, hybrid
+> retrieval, grounded answers with verified citations, usage limits and the chat
+> interface. The evaluation harness follows in Phase 4.
 
 ## The problem
 
@@ -48,8 +48,8 @@ flowchart LR
     Redis --> Worker
     Worker -->|"claim job, store chunks"| PG
     Worker --> Gemini
-    QA --> PG
-    QA --> Gemini
+    QA -->|"hybrid search"| PG
+    QA -->|"grounded JSON answer"| Gemini
 ```
 
 The browser only ever talks to the web app's origin. Calls to `/api/*` are forwarded by
@@ -85,14 +85,40 @@ the API never needs to accept cross-site requests.
 The library page shows each document's status (queued, processing, ready or failed,
 with the reason) and refreshes on its own while work is in progress.
 
-## How retrieval and citations work (Planned, Phase 3)
+## How retrieval and citations work
 
-1. **Hybrid retrieval.** A question is matched two ways, by vector similarity and by
-   PostgreSQL full-text search, and the two ranked lists are merged and re-ranked.
-2. **Grounded answering.** Gemini receives only the top passages, marked as untrusted
-   data, and must return JSON: the answer plus citations (document, page, quoted passage).
-   The server validates that JSON and checks that each quote appears in the cited
-   passage before anything reaches the user.
+1. **Hybrid search.** The question is embedded (`RETRIEVAL_QUERY` task type) and
+   matched two ways over the user's ready documents: by vector similarity in pgvector,
+   which finds passages that mean the same thing even in different words or across
+   English and Bangla, and by Postgres full-text search, which finds exact terms such as
+   circular numbers and defined terms that embeddings blur. For a follow-up question the
+   previous question joins the search, so "and for students?" still finds the right
+   circular.
+2. **Merge and re-rank.** The two ranked lists are merged with reciprocal rank fusion
+   (a passage scores `1/(60 + rank)` in each list), which needs no tuning between the
+   two scoring scales. Passages containing the question's numbers ("Circular No. 12",
+   "2024") are then moved up. The top eight go to the model. If nothing matches, the
+   model is not called at all.
+3. **Grounded answer.** Gemini receives the passages, labelled `P1`, `P2`, ..., and a
+   system instruction to answer only from them, cite each statement as `[P2]`, copy the
+   supporting words exactly into a quote, answer in the question's language, and return
+   `not_found` when the passages do not contain the answer. Output is constrained to a
+   JSON schema: status, answer, and citations of passage id plus quote.
+4. **Server-side verification.** The JSON is parsed with a strict schema (invalid
+   output is retried once, then reported as an error). Each citation must name a
+   passage that was actually sent and quote it verbatim, allowing only for differences
+   in whitespace, letter case and curly quotes; citations that do not are dropped. An
+   answer left without a single valid citation is shown as "Not found in your
+   documents." Markers are renumbered `[1]`, `[2]`, ... and each citation is resolved,
+   on the server, to its document name and page number, so the model never states a
+   page itself.
+5. **Viewing a citation.** Clicking a marker or source opens the cited page's text
+   with the quoted passage highlighted, with previous and next page navigation. The
+   text comes from the stored copy made at ingestion; the uploaded PDF is never sent
+   back to the browser.
+
+Conversations are saved per user (and protected by the same row-level security as
+documents), so earlier questions and their sources stay available.
 
 ## Evaluation (Planned, Phase 4)
 
@@ -186,7 +212,17 @@ Implemented so far:
 - **CSRF.** Besides `SameSite=Lax`, every state-changing request must carry an `Origin`
   (or `Referer`) that matches the frontend exactly.
 - **Rate limiting** in Redis: login per client address and per email; registration per
-  client address; uploads per user. If Redis is down these endpoints refuse requests (fail closed).
+  client address; uploads and questions per user. A daily token limit per user (with
+  estimated cost recorded per day) caps model spending.
+- **Prompt-injection defence.** Document text is treated as data, never instructions:
+  the rules live in the system instruction; every passage is wrapped in markers whose
+  closing tag carries a random per-request token, so a document cannot forge the end of
+  its own block, and text imitating those markers is neutralized; earlier answers are
+  never fed back into later prompts. Whatever the model returns is then checked as
+  described above, so an answer the documents do not support is not shown. Tests use a
+  malicious PDF ("ignore all previous instructions ...") with a simulated compromised
+  model that obeys it, and confirm the server contains it; an optional live test sends
+  the same document to Gemini. If Redis is down these endpoints refuse requests (fail closed).
 - **Client addresses** come only from the frontend proxy, authenticated by a shared
   secret, because some hosts let callers forge `X-Forwarded-For`.
 - **The API is not publicly usable on its own.** In production every `/api` request
@@ -212,8 +248,11 @@ Implemented so far:
   `strict-dynamic`, plus HSTS, `X-Content-Type-Options`, `X-Frame-Options`,
   `Referrer-Policy` and `Permissions-Policy`. The API sends a deny-all CSP and the same
   set. CORS allows only the frontend origin.
-- **No raw HTML.** React escapes all text; nothing uses `dangerouslySetInnerHTML`. A
-  test confirms that a hostile server message renders as text.
+- **No raw HTML.** Answers, quotes, page text and filenames are rendered as React text,
+  never as HTML or Markdown; nothing uses `dangerouslySetInnerHTML`. Tests confirm that
+  hostile markup in a server message or a model answer renders as text, and the CSP
+  blocks images and connections to other sites, so injected Markdown images cannot leak
+  data.
 - **Least-privilege database access.** The API connects as a role that can read and
   write rows but cannot create, alter or drop tables; migrations use a separate owner
   role. The database port is never published.
@@ -236,16 +275,23 @@ the final phase.
 
 ## Limitations and next steps
 
-- Phase 3: hybrid retrieval, grounded JSON answers with server-side validation,
-  prompt-injection tests, usage and cost tracking, and the chat interface with clickable
-  citations.
-- Phase 4: evaluation harness and report, admin usage overview, final security audit.
+- Phase 4: evaluation harness with 30+ questions over public sample documents and a
+  results report, admin usage overview, and the final security audit.
+- **Documents can be wrong or adversarial.** Verification guarantees that every cited
+  claim is quoted from the user's documents, not that the documents are true. A
+  document that states something false, or that is written to steer the model, can
+  still be quoted accurately.
+- **Citations show extracted text,** not the original page layout. Rendering page
+  images would need a PDF renderer running in the same sandbox as the parser; that is a
+  possible later addition.
 - **Scanned PDFs** without a text layer are rejected with a clear message; OCR is not
   supported yet.
 - **Legacy Bangla fonts.** Older Bangla documents typed in Bijoy-era fonts (for example
   SutonnyMJ) store Latin letters that only look like Bangla through the font. Text
-  extracted from them is not real Bangla and will not match Bangla questions. Converting
-  that encoding is a possible later addition.
+  extracted from them is not real Bangla and will not match Bangla questions.
+- **Search filtering at scale.** pgvector 0.8 or newer is recommended so that filtered
+  vector searches keep scanning until enough of the user's own passages are found
+  (the Docker image and Neon provide it); older versions fall back to a wider search.
 - **Free-tier hosting.** Hosts sleep when idle, so the first request after a pause is
   slow, and an in-process worker sleeps with the API. Uploads above 4.5 MB on Vercel
   need the opt-in described above.

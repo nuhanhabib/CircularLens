@@ -35,7 +35,7 @@ export function listUsers(): Promise<User[]> {
 }
 
 /** Only same-site relative paths are accepted, so a crafted ?next= cannot redirect off-site. */
-export function safeRedirectPath(next: string | null | undefined, fallback = "/documents"): string {
+export function safeRedirectPath(next: string | null | undefined, fallback = "/chat"): string {
   if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) {
     return fallback;
   }

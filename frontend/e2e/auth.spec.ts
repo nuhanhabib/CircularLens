@@ -17,8 +17,8 @@ test("register, sign out and sign back in", async ({ page }) => {
 
   await page.goto("/register");
   await submitCredentials(page, email, "Create account");
-  await expect(page).toHaveURL(/\/documents$/);
-  await expect(page.getByRole("heading", { name: "Documents", exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/chat$/);
+  await expect(page.getByRole("heading", { name: "Ask about your documents" })).toBeVisible();
   await expect(page.getByText(email)).toBeVisible();
 
   await page.getByRole("button", { name: "Sign out" }).click();
@@ -39,7 +39,7 @@ test("wrong password shows a generic error", async ({ page }) => {
 test("regular users cannot use the admin area", async ({ page }) => {
   await page.goto("/register");
   await submitCredentials(page, uniqueEmail(), "Create account");
-  await expect(page).toHaveURL(/\/documents$/);
+  await expect(page).toHaveURL(/\/chat$/);
   await expect(page.getByRole("link", { name: "Admin" })).toHaveCount(0);
 
   await page.goto("/admin");

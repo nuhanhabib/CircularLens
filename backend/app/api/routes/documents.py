@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException, Request, Response, UploadFile, sta
 from app.api.deps import AppSettings, CurrentUser, DbSession, Limiter
 from app.api.rate_limiting import enforce_rate_limit
 from app.ingestion.pdf import looks_like_pdf
+from app.schemas.chat import PageOut
 from app.schemas.documents import DocumentOut
 from app.services import documents as service
 from app.worker import notify_worker
@@ -98,3 +99,27 @@ async def retry_document(
     await db.commit()
     await notify_worker(request.app.state.redis)
     return DocumentOut.model_validate(document)
+
+
+@router.get("/{document_id}/pages/{page_number}")
+async def get_page(
+    document_id: uuid.UUID, page_number: int, user: CurrentUser, db: DbSession
+) -> PageOut:
+    """The cleaned text of one page, for showing a cited passage in context.
+
+    Citations open this text view rather than the uploaded PDF itself: uploaded files
+    are never served back, so a hostile PDF cannot be delivered to a browser.
+    """
+    document = await service.get_document(db, user, document_id)
+    if document is None or document.page_count is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail=NOT_FOUND)
+    text = await service.get_page_text(db, user, document_id, page_number)
+    if text is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Page not found.")
+    return PageOut(
+        document_id=document.id,
+        document_name=document.filename,
+        page_number=page_number,
+        page_count=document.page_count,
+        text=text,
+    )
