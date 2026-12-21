@@ -54,6 +54,8 @@ services:
       # Browsers accept Secure cookies only over https, except on localhost.
       COOKIE_SECURE: "false"
       PROXY_SHARED_SECRET: ${PROXY_SHARED_SECRET:?set PROXY_SHARED_SECRET in .env}
+      # Without a key, local runs use offline fake embeddings (search quality is poor).
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -64,6 +66,22 @@ services:
       interval: 10s
       timeout: 3s
       retries: 10
+    networks: [internal]
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql://circularlens_app:${DB_APP_PASSWORD}@db:5432/circularlens
+      REDIS_URL: redis://redis:6379/0
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
     networks: [internal]
 
   web:

@@ -113,6 +113,8 @@ jobs:
       COOKIE_SECURE: "false"
       PROXY_SHARED_SECRET: ci-only-proxy-secret-not-used-anywhere-else
       API_INTERNAL_URL: http://127.0.0.1:8000
+      EMBEDDING_PROVIDER: fake
+      WORKER_IN_PROCESS: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
