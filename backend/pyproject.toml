@@ -1,0 +1,55 @@
+[project]
+name = "circularlens-api"
+version = "0.1.0"
+description = "CircularLens API: question answering over private PDF documents with page-level citations."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.168.3",
+    "uvicorn[standard]==0.58.0",
+    "sqlalchemy[asyncio]==2.1.10",
+    "alembic==1.20.1",
+    "psycopg[binary]==3.3.10",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "email-validator==2.4.0",
+    "argon2-cffi==25.1.0",
+    "redis==8.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "httpx==0.29.0",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+    "pip-audit==2.10.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+filterwarnings = ["error::DeprecationWarning:app.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106"]
+"alembic/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["alembic/", "tests/"]
