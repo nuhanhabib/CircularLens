@@ -1,5 +1,5 @@
 {
-  "description": "Evaluation questions. 'expected' lists every acceptable source (document file and PDF page numbers, counted from 1 as citations show them). 'facts' are short strings of which at least one must appear in a correct answer; numbers are compared without commas or spaces and with Bangla digits read as ASCII. Categories: answerable (English question, English source), cross_lingual (Bangla question, English source), legacy_font (Bangla question whose source is a Bijoy-encoded PDF; a known limitation), not_found (the answer is in no document).",
+  "description": "Evaluation questions. 'expected' lists every acceptable source (document file and PDF page numbers, counted from 1 as citations show them). 'facts' are short strings of which at least one must appear in a correct answer; numbers are compared without commas or spaces and with Bangla digits read as ASCII. Categories: answerable (English question, English source), cross_lingual (Bangla question, English source), legacy_font (Bangla question whose source is a Bijoy-encoded PDF, converted to Unicode during ingestion), not_found (the answer is in no document).",
   "questions": [
     {
       "id": "fe04-arq-share",
