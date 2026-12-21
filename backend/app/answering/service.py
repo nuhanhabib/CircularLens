@@ -18,7 +18,7 @@ from app.answering.validate import (
 from app.core.config import Settings
 from app.llm.answers import AnswerProvider, GenerationError
 from app.llm.embeddings import EmbeddingError, EmbeddingProvider
-from app.retrieval.search import hybrid_search
+from app.retrieval.search import Passage, hybrid_search
 from app.services.usage import TokenUsage, estimate_tokens
 
 logger = logging.getLogger(__name__)
@@ -39,6 +39,8 @@ class AnswerUnavailableError(Exception):
 class AnswerOutcome:
     answer: VerifiedAnswer
     usage: TokenUsage = field(default_factory=TokenUsage)
+    # The passages retrieval found, in rank order (used by the evaluation harness).
+    passages: list[Passage] = field(default_factory=list)
 
 
 class AnswerService:
@@ -79,7 +81,9 @@ class AnswerService:
         )
         if not passages:
             # Nothing to ground an answer in: skip the model call entirely.
-            return AnswerOutcome(VerifiedAnswer("not_found", not_found_message(question)), usage)
+            return AnswerOutcome(
+                VerifiedAnswer("not_found", not_found_message(question)), usage, passages
+            )
 
         prompt = build_prompt(question, passages, earlier_questions[-3:])
         for attempt in range(1, MAX_GENERATION_ATTEMPTS + 1):
@@ -101,4 +105,4 @@ class AnswerService:
         else:
             raise AnswerUnavailableError(usage)
 
-        return AnswerOutcome(verify_answer(parsed, prompt.passages, question), usage)
+        return AnswerOutcome(verify_answer(parsed, prompt.passages, question), usage, passages)
