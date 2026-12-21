@@ -1,3 +1,5 @@
+import asyncio
+import contextlib
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -8,7 +10,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from redis.asyncio import Redis
 
-from app.api.routes import admin, auth, health
+from app.api.routes import admin, auth, documents, health
+from app.core.body_limit import BodySizeLimitMiddleware
 from app.core.config import Settings, get_settings
 from app.core.middleware import (
     OriginCheckMiddleware,
@@ -16,6 +19,9 @@ from app.core.middleware import (
     SecurityHeadersMiddleware,
 )
 from app.db.session import get_engine
+from app.worker import IngestionWorker, worker_redis
+
+JSON_BODY_LIMIT = 64 * 1024
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -30,9 +36,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.redis = Redis.from_url(
             settings.redis_url.get_secret_value(), decode_responses=True
         )
+        worker_task = None
+        if settings.worker_in_process:
+            # The worker blocks on its own Redis connection while idle.
+            blocking_redis = worker_redis(settings)
+            worker_task = asyncio.create_task(IngestionWorker(settings, blocking_redis).run())
         try:
             yield
         finally:
+            if worker_task is not None:
+                worker_task.cancel()
+                with contextlib.suppress(asyncio.CancelledError):
+                    await worker_task
+                await blocking_redis.aclose()
             await app.state.redis.aclose()
             await get_engine().dispose()
 
@@ -59,12 +75,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["Content-Type"],
         max_age=600,
     )
+    app.add_middleware(
+        BodySizeLimitMiddleware,
+        default_limit=JSON_BODY_LIMIT,
+        # Multipart framing adds a little on top of the file itself.
+        upload_limit=settings.max_upload_bytes + 64 * 1024,
+        upload_paths=("/api/documents",),
+    )
     app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_production)
 
     app.state.settings = settings
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
-    for router in (health.router, auth.router, admin.router):
+    for router in (health.router, auth.router, admin.router, documents.router):
         app.include_router(router, prefix="/api")
     return app
 
