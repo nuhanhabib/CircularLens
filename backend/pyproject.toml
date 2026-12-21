@@ -19,6 +19,7 @@ dependencies = [
     "pgvector==0.5.1",
     "python-multipart==0.0.37",
     "tzdata==2026.6",
+    "bijoy-unicode==1.0.1",
 ]
 
 [dependency-groups]
