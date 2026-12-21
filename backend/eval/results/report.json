@@ -1,7 +1,7 @@
 {
   "meta": {
-    "date": "2026-12-21 11:38 UTC",
-    "commit": "b3906ab",
+    "date": "2026-12-21 11:51 UTC",
+    "commit": "be2d2d1",
     "provider": "fake",
     "embedding_model": "fake-hash-embedding",
     "answer_model": "fake-extractive-answer",
@@ -15,7 +15,7 @@
       "pages": 1,
       "chunks": 3,
       "error": null,
-      "seconds": 0.7
+      "seconds": 0.6
     },
     {
       "file": "bb-fe-circular-17-2025.pdf",
@@ -23,7 +23,7 @@
       "pages": 1,
       "chunks": 2,
       "error": null,
-      "seconds": 0.7
+      "seconds": 0.6
     },
     {
       "file": "bb-fe-circular-27-2025.pdf",
@@ -39,7 +39,7 @@
       "pages": 27,
       "chunks": 83,
       "error": null,
-      "seconds": 1.2
+      "seconds": 1.3
     },
     {
       "file": "bb-fe-circular-37-2025.pdf",
@@ -47,7 +47,7 @@
       "pages": 122,
       "chunks": 313,
       "error": null,
-      "seconds": 2.4
+      "seconds": 2.7
     },
     {
       "file": "nbr-income-tax-at-a-glance.pdf",
@@ -55,7 +55,7 @@
       "pages": 33,
       "chunks": 74,
       "error": null,
-      "seconds": 1.9
+      "seconds": 1.8
     },
     {
       "file": "bb-fepd1-circular-17-2026-bn.pdf",
@@ -71,23 +71,23 @@
       "pages": 2,
       "chunks": 6,
       "error": null,
-      "seconds": 0.8
+      "seconds": 0.7
     }
   ],
   "summary": {
     "questions": 42,
     "with_source": 37,
     "without_source": 5,
-    "retrieval_hit_rate": 0.8918918918918919,
-    "answer_rate": 0.8648648648648649,
-    "citation_accuracy": 0.7297297297297297,
-    "citation_precision": 0.84375,
+    "retrieval_hit_rate": 0.8648648648648649,
+    "answer_rate": 0.9459459459459459,
+    "citation_accuracy": 0.7567567567567568,
+    "citation_precision": 0.8,
     "fact_accuracy": 0.43243243243243246,
     "not_found_correctness": 0.6,
-    "false_not_found_rate": 0.13513513513513514,
+    "false_not_found_rate": 0.05405405405405406,
     "errors": 0,
-    "mean_seconds": 0.015812549714285393,
-    "total_tokens": 92701
+    "mean_seconds": 0.013702552452377588,
+    "total_tokens": 95145
   },
   "results": [
     {
@@ -100,7 +100,7 @@
         "10 percent",
         "10%"
       ],
-      "seconds": 0.02471351600001981,
+      "seconds": 0.02709908299999597,
       "tokens": 2411,
       "expected": [
         {
@@ -162,7 +162,7 @@
         "agents",
         "trade facilitators"
       ],
-      "seconds": 0.01382310700000744,
+      "seconds": 0.014915030999986811,
       "tokens": 2360,
       "expected": [
         {
@@ -224,7 +224,7 @@
         "active members of trade associations",
         "active member"
       ],
-      "seconds": 0.015093876000037199,
+      "seconds": 0.015351146000000426,
       "tokens": 2321,
       "expected": [
         {
@@ -285,7 +285,7 @@
       "facts": [
         "15000"
       ],
-      "seconds": 0.017953191000060542,
+      "seconds": 0.01551131799999439,
       "tokens": 2380,
       "expected": [
         {
@@ -350,7 +350,7 @@
       "facts": [
         "10000"
       ],
-      "seconds": 0.01866431000007651,
+      "seconds": 0.016013697999994747,
       "tokens": 2467,
       "expected": [
         {
@@ -411,7 +411,7 @@
       "facts": [
         "5000"
       ],
-      "seconds": 0.014402421000113463,
+      "seconds": 0.011407760999986749,
       "tokens": 2082,
       "expected": [
         {
@@ -477,7 +477,7 @@
         "hospital",
         "medical institution"
       ],
-      "seconds": 0.014997459999904095,
+      "seconds": 0.01445406299995966,
       "tokens": 2542,
       "expected": [
         {
@@ -538,7 +538,7 @@
       "facts": [
         "short term working capital"
       ],
-      "seconds": 0.014494799000203784,
+      "seconds": 0.012783097000010457,
       "tokens": 2372,
       "expected": [
         {
@@ -606,7 +606,7 @@
         "not payable",
         "no fees"
       ],
-      "seconds": 0.01423117700005605,
+      "seconds": 0.011714431999962471,
       "tokens": 2284,
       "expected": [
         {
@@ -667,7 +667,7 @@
       "facts": [
         "wage remittance"
       ],
-      "seconds": 0.01362680400006866,
+      "seconds": 0.012474084000018593,
       "tokens": 2204,
       "expected": [
         {
@@ -732,7 +732,7 @@
         "cannot",
         "not be used"
       ],
-      "seconds": 0.01522811399991042,
+      "seconds": 0.014772798000024068,
       "tokens": 2307,
       "expected": [
         {
@@ -793,7 +793,7 @@
       "facts": [
         "equity investment"
       ],
-      "seconds": 0.014469267000094987,
+      "seconds": 0.012247095999953217,
       "tokens": 2228,
       "expected": [
         {
@@ -854,7 +854,7 @@
       "facts": [
         "one year"
       ],
-      "seconds": 0.016355827999859684,
+      "seconds": 0.014386860999991313,
       "tokens": 2329,
       "expected": [
         {
@@ -917,7 +917,7 @@
         "2(two) weeks",
         "two weeks"
       ],
-      "seconds": 0.015162600999929055,
+      "seconds": 0.013464761000022918,
       "tokens": 2389,
       "expected": [
         {
@@ -978,7 +978,7 @@
       "facts": [
         "75:25"
       ],
-      "seconds": 0.01632758499999909,
+      "seconds": 0.015827628000010918,
       "tokens": 2496,
       "expected": [
         {
@@ -1040,7 +1040,7 @@
         "December 31",
         "31 December"
       ],
-      "seconds": 0.01951700599988726,
+      "seconds": 0.017232616000001144,
       "tokens": 2291,
       "expected": [
         {
@@ -1102,7 +1102,7 @@
         "100 percent foreign owned",
         "100% foreign owned"
       ],
-      "seconds": 0.012772007999956259,
+      "seconds": 0.010871551000036561,
       "tokens": 2404,
       "expected": [
         {
@@ -1164,7 +1164,7 @@
         "100 percent owned by Bangladeshi",
         "Bangladeshi entrepreneurs"
       ],
-      "seconds": 0.013018702999943343,
+      "seconds": 0.01296769900000072,
       "tokens": 2404,
       "expected": [
         {
@@ -1227,7 +1227,7 @@
         "100%",
         "100 (hundred) percent"
       ],
-      "seconds": 0.018393917999901532,
+      "seconds": 0.017465996999987965,
       "tokens": 2267,
       "expected": [
         {
@@ -1288,7 +1288,7 @@
       "facts": [
         "15 days"
       ],
-      "seconds": 0.02134939799998392,
+      "seconds": 0.019424015999959465,
       "tokens": 2509,
       "expected": [
         {
@@ -1349,7 +1349,7 @@
       "facts": [
         "12000"
       ],
-      "seconds": 0.01888938499996584,
+      "seconds": 0.0168175480000059,
       "tokens": 2340,
       "expected": [
         {
@@ -1410,7 +1410,7 @@
       "facts": [
         "10000"
       ],
-      "seconds": 0.018537895000008575,
+      "seconds": 0.016201608999949713,
       "tokens": 2199,
       "expected": [
         {
@@ -1471,7 +1471,7 @@
       "facts": [
         "5000"
       ],
-      "seconds": 0.018981535000193617,
+      "seconds": 0.017259787000000415,
       "tokens": 2379,
       "expected": [
         {
@@ -1532,7 +1532,7 @@
       "facts": [
         "10000"
       ],
-      "seconds": 0.017538120999915918,
+      "seconds": 0.014911899000026096,
       "tokens": 2342,
       "expected": [
         {
@@ -1593,7 +1593,7 @@
       "facts": [
         "prior approval"
       ],
-      "seconds": 0.024744929000007687,
+      "seconds": 0.019523318000040035,
       "tokens": 2402,
       "expected": [
         {
@@ -1655,7 +1655,7 @@
         "250000",
         "2,50,000"
       ],
-      "seconds": 0.0156796219998796,
+      "seconds": 0.014212927000016862,
       "tokens": 2248,
       "expected": [
         {
@@ -1717,7 +1717,7 @@
         "425000",
         "4,25,000"
       ],
-      "seconds": 0.015683018000117954,
+      "seconds": 0.012249171999997088,
       "tokens": 2180,
       "expected": [
         {
@@ -1778,7 +1778,7 @@
       "facts": [
         "5000"
       ],
-      "seconds": 0.015894703000185473,
+      "seconds": 0.012530062999985603,
       "tokens": 1979,
       "expected": [
         {
@@ -1839,7 +1839,7 @@
       "facts": [
         "4000"
       ],
-      "seconds": 0.015603147999854627,
+      "seconds": 0.012596368000004077,
       "tokens": 2172,
       "expected": [
         {
@@ -1902,7 +1902,7 @@
         "10 percent",
         "10%"
       ],
-      "seconds": 0.020048081999902934,
+      "seconds": 0.016943339999954787,
       "tokens": 2434,
       "expected": [
         {
@@ -1963,7 +1963,7 @@
       "facts": [
         "50"
       ],
-      "seconds": 0.01563327600001685,
+      "seconds": 0.01251333599998361,
       "tokens": 2344,
       "expected": [
         {
@@ -2025,7 +2025,7 @@
         "20000",
         "20,000"
       ],
-      "seconds": 0.014048152999976082,
+      "seconds": 0.009572112999990168,
       "tokens": 2239,
       "expected": [
         {
@@ -2081,13 +2081,13 @@
       "id": "bn-health-limit",
       "category": "cross_lingual",
       "question": "চিকিৎসার জন্য বিদেশ গেলে অনুমোদিত ডিলার কত ডলার পর্যন্ত বৈদেশিক মুদ্রা দিতে পারে?",
-      "status": "not_found",
-      "answer": "আপনার নথিতে এর উত্তর পাওয়া যায়নি।",
+      "status": "answered",
+      "answer": "www.bb.org.bd এফইপিডি-১ সার্কুলার নম্বর ১৭ তারিখ: ২১ আষাঢ় ১৪৩৩ ০৫ জুলাই ২০২৬ সকল অনুমোদিত ডিলার ব্যাংকের প্রধান কার্যালয়/প্রিন্সিপাল অফিস ২০২৬-২০২৭ অর্থবছরে রপ্তানির বিপরীতে রপ্তানি প্রণোদনা/নগদ সহায়তা প্রদান। [1]",
       "facts": [
         "15000"
       ],
-      "seconds": 0.01300097199987249,
-      "tokens": 1585,
+      "seconds": 0.010297908999973515,
+      "tokens": 1953,
       "expected": [
         {
           "file": "bb-fe-circular-17-2025.pdf",
@@ -2101,39 +2101,44 @@
       "retrieved": [
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
-          "page": 2
-        },
-        {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 25
-        },
-        {
-          "file": "nbr-income-tax-at-a-glance.pdf",
-          "page": 27
+          "page": 1
         },
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
-          "page": 3
+          "page": 2
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 48
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 1
         },
         {
-          "file": "bb-fe-circular-34-2025.pdf",
-          "page": 6
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 2
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 12
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
         },
         {
-          "file": "nbr-income-tax-at-a-glance.pdf",
-          "page": 30
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
         }
       ],
-      "cited": [],
-      "retrieval_hit": true,
+      "cited": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_hit": false,
       "citation_correct": false,
       "fact_correct": false
     },
@@ -2146,8 +2151,8 @@
       "facts": [
         "5000"
       ],
-      "seconds": 0.011238328000217734,
-      "tokens": 1587,
+      "seconds": 0.009152131999996982,
+      "tokens": 2090,
       "expected": [
         {
           "file": "nbr-income-tax-at-a-glance.pdf",
@@ -2156,35 +2161,35 @@
       ],
       "retrieved": [
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 25
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 2
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 19
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 1
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 25
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
         },
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
           "page": 2
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 13
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 107
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 2
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 25
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
         },
         {
-          "file": "bb-fe-circular-04-2025.pdf",
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
           "page": 1
         }
       ],
@@ -2202,8 +2207,8 @@
       "facts": [
         "10"
       ],
-      "seconds": 0.011616517999982534,
-      "tokens": 1613,
+      "seconds": 0.008747051000000283,
+      "tokens": 1827,
       "expected": [
         {
           "file": "bb-fe-circular-04-2025.pdf",
@@ -2212,36 +2217,36 @@
       ],
       "retrieved": [
         {
-          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
           "page": 2
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 107
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
         },
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
           "page": 3
-        },
-        {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 71
-        },
-        {
-          "file": "nbr-income-tax-at-a-glance.pdf",
-          "page": 27
-        },
-        {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 25
-        },
-        {
-          "file": "bb-fe-circular-27-2025.pdf",
-          "page": 2
-        },
-        {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 65
         }
       ],
       "cited": [],
@@ -2253,14 +2258,14 @@
       "id": "bn-rice-incentive",
       "category": "legacy_font",
       "question": "২০২৬-২৭ অর্থবছরে চাল রপ্তানিতে রপ্তানি প্রণোদনার হার কত?",
-      "status": "not_found",
-      "answer": "আপনার নথিতে এর উত্তর পাওয়া যায়নি।",
+      "status": "answered",
+      "answer": "পরিশিষ্ট-ক ০১ জুলাই ২০২৬ থেকে ৩০ জুন ২০২৭ পর্যন্ত জাহাজিকৃত পণ্যের ক্ষেত্রে বিভিন্ন খাতে প্রযোজ্য রপ্তানি প্রণোদনার হার ক্রম খাতের নাম হার (%) ১. [1]",
       "facts": [
         "3.00",
         "3%"
       ],
-      "seconds": 0.012069185999962428,
-      "tokens": 1916,
+      "seconds": 0.010072374999992917,
+      "tokens": 2321,
       "expected": [
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
@@ -2274,34 +2279,39 @@
         },
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
           "page": 2
         },
         {
-          "file": "nbr-income-tax-at-a-glance.pdf",
-          "page": 29
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
         },
         {
-          "file": "nbr-income-tax-at-a-glance.pdf",
-          "page": 29
-        },
-        {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 25
-        },
-        {
-          "file": "bb-fe-circular-27-2025.pdf",
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
           "page": 2
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 25
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 48
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
         }
       ],
-      "cited": [],
+      "cited": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
+        }
+      ],
       "retrieval_hit": true,
       "citation_correct": false,
       "fact_correct": false
@@ -2310,14 +2320,14 @@
       "id": "bn-potato-incentive",
       "category": "legacy_font",
       "question": "আলু রপ্তানিতে রপ্তানি প্রণোদনার হার কত শতাংশ?",
-      "status": "not_found",
-      "answer": "আপনার নথিতে এর উত্তর পাওয়া যায়নি।",
+      "status": "answered",
+      "answer": "পরিশিষ্ট-ক ০১ জুলাই ২০২৬ থেকে ৩০ জুন ২০২৭ পর্যন্ত জাহাজিকৃত পণ্যের ক্ষেত্রে বিভিন্ন খাতে প্রযোজ্য রপ্তানি প্রণোদনার হার ক্রম খাতের নাম হার (%) ১. [1]",
       "facts": [
         "10.00",
         "10%"
       ],
-      "seconds": 0.011861226999826613,
-      "tokens": 1877,
+      "seconds": 0.00903557300000557,
+      "tokens": 2145,
       "expected": [
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
@@ -2330,37 +2340,42 @@
           "page": 2
         },
         {
-          "file": "nbr-income-tax-at-a-glance.pdf",
-          "page": 29
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
         },
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
           "page": 3
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 25
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
         },
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
           "page": 3
         },
         {
-          "file": "nbr-income-tax-at-a-glance.pdf",
-          "page": 29
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
         },
         {
-          "file": "bb-fe-circular-34-2025.pdf",
-          "page": 4
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 1
         },
         {
-          "file": "bb-fe-circular-27-2025.pdf",
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 1
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
           "page": 2
         }
       ],
-      "cited": [],
       "retrieval_hit": true,
-      "citation_correct": false,
+      "citation_correct": true,
       "fact_correct": false
     },
     {
@@ -2370,7 +2385,7 @@
       "status": "answered",
       "answer": "Remittance facility may also be allowed for premia payments provided: (a) The foreign currency policy abroad was taken while the policy- holder was resident abroad; (b) Nominee or assignee of the policy is a resident; (c) The holder furnishes undertaking that the proceeds of the policy will be received in Bangladesh through normal banking channel; (d) Declaration is furnished by the applicant as per proforma at Appendix-17; (e) ADs shall keep note of maturity date of the policy and inform Bangladesh Bank about nonrepatriation of proceeds of the policy at maturity immediately in any such case. [1]",
       "facts": [],
-      "seconds": 0.016999172999931034,
+      "seconds": 0.013550468000005367,
       "tokens": 2382,
       "expected": [],
       "retrieved": [
@@ -2424,7 +2439,7 @@
       "status": "not_found",
       "answer": "Not found in your documents.",
       "facts": [],
-      "seconds": 0.013095264000185125,
+      "seconds": 0.00944211900002756,
       "tokens": 1896,
       "expected": [],
       "retrieved": [
@@ -2473,7 +2488,7 @@
       "status": "answered",
       "answer": "(4) Remittance of dividend should be approved in Taka first and be effected after converting the Taka into equivalent foreign exchange at the rate ruling on the date of remittance. [1]",
       "facts": [],
-      "seconds": 0.015848642000037216,
+      "seconds": 0.012138254000035431,
       "tokens": 2219,
       "expected": [],
       "retrieved": [
@@ -2527,7 +2542,7 @@
       "status": "not_found",
       "answer": "Not found in your documents.",
       "facts": [],
-      "seconds": 0.01160030200003348,
+      "seconds": 0.008724787000005563,
       "tokens": 2065,
       "expected": [],
       "retrieved": [
@@ -2576,41 +2591,41 @@
       "status": "not_found",
       "answer": "আপনার নথিতে এর উত্তর পাওয়া যায়নি।",
       "facts": [],
-      "seconds": 0.010920519999899625,
-      "tokens": 1256,
+      "seconds": 0.008630318999962583,
+      "tokens": 1942,
       "expected": [],
       "retrieved": [
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 25
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
         },
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
-          "page": 2
-        },
-        {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 107
+          "page": 1
         },
         {
           "file": "bb-fepd1-circular-17-2026-bn.pdf",
           "page": 3
         },
         {
-          "file": "bb-fe-circular-34-2025.pdf",
-          "page": 6
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 48
-        },
-        {
-          "file": "bb-fe-circular-27-2025.pdf",
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
           "page": 2
         },
         {
-          "file": "bb-fe-circular-37-2025.pdf",
-          "page": 30
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-brpd-circular-02-2025-bn.pdf",
+          "page": 1
         }
       ],
       "cited": [],
