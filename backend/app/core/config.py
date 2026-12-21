@@ -1,11 +1,13 @@
+from decimal import Decimal
 from functools import lru_cache
 from typing import Literal
+from zoneinfo import ZoneInfo
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Environment = Literal["development", "test", "production"]
-EmbeddingProviderName = Literal["gemini", "fake"]
+LlmProviderName = Literal["gemini", "fake"]
 
 
 class Settings(BaseSettings):
@@ -51,11 +53,31 @@ class Settings(BaseSettings):
     parse_timeout_seconds: int = Field(default=90, ge=5, le=600)
     parse_memory_mb: int = Field(default=768, ge=128, le=4096)
 
-    # Embeddings. "fake" is a deterministic offline provider for tests and local work.
-    embedding_provider: EmbeddingProviderName | None = None
+    # Model provider for embeddings and answers. "fake" is a deterministic offline
+    # stand-in for tests and local work; production requires "gemini".
+    llm_provider: LlmProviderName | None = None
     gemini_api_key: SecretStr | None = None
     gemini_embedding_model: str = "gemini-embedding-001"
+    gemini_answer_model: str = "gemini-3.1-flash-lite"
+    gemini_timeout_seconds: int = Field(default=60, ge=5, le=300)
     embedding_batch_size: int = Field(default=50, ge=1, le=100)
+
+    # Prices in USD per million tokens, used to estimate cost. Check them against the
+    # provider's current price list when changing models.
+    embedding_price_per_mtok: Decimal = Decimal("0.15")
+    answer_input_price_per_mtok: Decimal = Decimal("0.25")
+    answer_output_price_per_mtok: Decimal = Decimal("1.50")
+
+    # Usage limits. A "day" runs midnight to midnight in this time zone.
+    daily_token_limit: int = Field(default=200_000, ge=1)
+    usage_timezone: str = "Asia/Dhaka"
+
+    # Questions.
+    question_max_attempts: int = Field(default=20, ge=1)
+    question_window_seconds: int = Field(default=60, ge=1)
+    max_question_chars: int = Field(default=1000, ge=10, le=4000)
+    retrieval_candidates: int = Field(default=30, ge=5, le=200)
+    answer_passages: int = Field(default=8, ge=1, le=20)
 
     # Ingestion worker. On hosts without free background workers (Render free tier),
     # run it inside the API process instead.
@@ -68,9 +90,9 @@ class Settings(BaseSettings):
         return self.max_upload_mb * 1024 * 1024
 
     @property
-    def resolved_embedding_provider(self) -> EmbeddingProviderName:
-        if self.embedding_provider is not None:
-            return self.embedding_provider
+    def resolved_llm_provider(self) -> LlmProviderName:
+        if self.llm_provider is not None:
+            return self.llm_provider
         return "gemini" if self.gemini_api_key else "fake"
 
     @property
@@ -90,6 +112,10 @@ class Settings(BaseSettings):
         url = self.migration_database_url or self.database_url
         return _with_psycopg_driver(url.get_secret_value())
 
+    @property
+    def usage_zone(self) -> ZoneInfo:
+        return ZoneInfo(self.usage_timezone)
+
     @model_validator(mode="after")
     def _enforce_production_safety(self) -> "Settings":
         if self.is_production:
@@ -100,8 +126,8 @@ class Settings(BaseSettings):
             secret = self.proxy_shared_secret
             if secret is None or len(secret.get_secret_value()) < 32:
                 raise ValueError("PROXY_SHARED_SECRET of at least 32 characters is required")
-            if self.resolved_embedding_provider != "gemini" or not self.gemini_api_key:
-                raise ValueError("Production requires EMBEDDING_PROVIDER=gemini and GEMINI_API_KEY")
+            if self.resolved_llm_provider != "gemini" or not self.gemini_api_key:
+                raise ValueError("Production requires LLM_PROVIDER=gemini and GEMINI_API_KEY")
         return self
 
 

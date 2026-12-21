@@ -132,7 +132,7 @@ class FakeEmbeddingProvider:
 
 
 def build_embedding_provider(settings: Settings) -> EmbeddingProvider:
-    if settings.resolved_embedding_provider == "gemini":
+    if settings.resolved_llm_provider == "gemini":
         if settings.gemini_api_key is None:
             raise EmbeddingError("GEMINI_API_KEY is not configured.")
         return GeminiEmbeddingProvider(
