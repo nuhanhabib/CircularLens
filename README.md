@@ -4,9 +4,10 @@ Ask questions about your own PDF documents (Bangladesh Bank circulars, NBR tax n
 company policies) in English or Bangla, and get answers that cite the exact page and
 passage they came from.
 
-> Status: Phases 1 to 3 of 4 are complete: authentication, ingestion, hybrid
-> retrieval, grounded answers with verified citations, usage limits and the chat
-> interface. The evaluation harness follows in Phase 4.
+> Status: all four phases are complete: authentication, ingestion, hybrid retrieval,
+> grounded answers with verified citations, usage limits, the chat interface, an
+> evaluation harness over public documents, an admin usage overview, and a security
+> audit ([docs/security-audit.md](docs/security-audit.md)).
 
 ## The problem
 
@@ -120,24 +121,73 @@ with the reason) and refreshes on its own while work is in progress.
 Conversations are saved per user (and protected by the same row-level security as
 documents), so earlier questions and their sources stay available.
 
-## Evaluation (Planned, Phase 4)
+## Evaluation
 
-A script runs 30+ questions with known source pages over public sample documents and
-reports retrieval hit rate, citation accuracy and "not found" correctness.
+`backend/eval` measures the system on eight public documents: five Bangladesh Bank
+foreign exchange circulars in English (1 to 122 pages), NBR's *Income Tax at a Glance*
+(33 pages), and two Bangla Bangladesh Bank circulars. There are 42 questions, each
+with every acceptable source (document and PDF page) and the key facts a correct
+answer must contain:
 
-| Metric | Result |
-| --- | --- |
-| Retrieval hit rate | not yet measured |
-| Citation accuracy | not yet measured |
-| "Not found" correctness | not yet measured |
+| Category | Questions | What it tests |
+| --- | --- | --- |
+| answerable | 32 | English questions answered by English documents |
+| cross_lingual | 3 | Bangla questions answered by English documents |
+| legacy_font | 2 | Bangla questions answered by Bangla PDFs typed in a legacy Bijoy font |
+| not_found | 5 | questions whose answer is in no document |
+
+Reported metrics: retrieval hit rate (an expected page is among the passages sent to
+the model), citation accuracy (the answer cites an expected page; unanswered questions
+count as misses), citation precision, key-fact accuracy, "not found" correctness, and
+the rate of answerable questions wrongly reported as not found.
+
+```bash
+cd backend
+uv run python -m eval.fetch     # downloads the PDFs and checks their SHA-256
+uv run python -m eval.run       # writes eval/results/report.md and report.json
+```
+
+Run it against a separate database; it creates a temporary user, ingests the
+documents through the real pipeline, asks every question through the real answering
+service, and removes the user afterwards.
+
+### Results
+
+The latest committed run ([eval/results/report.md](backend/eval/results/report.md))
+used the offline stand-in models (`LLM_PROVIDER=fake`), because no Gemini key was
+available where it ran. The stand-ins have no language understanding, so these numbers
+measure the pipeline and the keyword half of retrieval: a floor, not the system's real
+quality.
+
+| Metric | Offline baseline | With Gemini |
+| --- | --- | --- |
+| Retrieval hit rate | 89% (English questions: 94%) | run `LLM_PROVIDER=gemini` |
+| Citation accuracy | 73% (English questions: 84%) | |
+| Citation precision | 84% | |
+| Key-fact accuracy | 43% | |
+| "Not found" correctness | 60% | |
+| False "not found" rate | 14% (all on Bangla questions) | |
+
+What the baseline already shows:
+
+- **Retrieval works on long documents.** Even with keyword-only matching, 94% of
+  English questions retrieve an expected page, including questions about single
+  sentences in the 122-page circular.
+- **Every citation shown is verified.** Wrong citations come from the stand-in
+  answerer picking the wrong sentence, not from invented sources.
+- **Bangla currently depends on real embeddings,** and Bangla Bangladesh Bank
+  circulars are often typed in a legacy Bijoy font, which extracts as Latin letters
+  (see Limitations). The evaluation measures this separately so that improvements show
+  up.
 
 ## Repository layout
 
 ```
 backend/        FastAPI app, SQLAlchemy models, Alembic migrations, pytest suite
+backend/eval/   Evaluation harness, questions, document manifest and latest report
 frontend/       Next.js App Router app, Vitest unit tests, Playwright end-to-end tests
 db/             Database role setup (local init script and a Neon SQL script)
-docs/           Environment variable reference
+docs/           Environment variable reference and security audit
 .github/        CI workflow
 ```
 
@@ -239,6 +289,9 @@ Implemented so far:
   in a resource-limited child process, never executed, and never served back by any
   route. Stored filenames are reduced to a display name and never used as paths.
 - **Admin routes** are checked on the server (`require_admin`); the UI only hides links.
+  The admin page shows usage and estimated cost per user and per day; row-level
+  security lets admins read usage totals but still not anyone's documents or
+  conversations.
 - **Input validation** with Pydantic on every request body; unknown fields are rejected.
   Validation errors never echo submitted values (FastAPI's default does, which would
   leak passwords).
@@ -261,8 +314,9 @@ Implemented so far:
   `.env.example` files are committed.
 - **Dependencies** are pinned to exact versions with lock files and audited in CI.
 
-A full audit against the project's security checklist will be reported at the end of
-the final phase.
+The audit against the project's security checklist, with evidence for each item and
+the remaining risks, is in [docs/security-audit.md](docs/security-audit.md). All ten
+required items pass.
 
 ## Deployment (free tiers)
 
@@ -275,25 +329,34 @@ the final phase.
 
 ## Limitations and next steps
 
-- Phase 4: evaluation harness with 30+ questions over public sample documents and a
-  results report, admin usage overview, and the final security audit.
+- **Legacy Bangla fonts.** Many Bangla Bangladesh Bank circulars are typed in
+  Bijoy-era fonts (SutonnyMJ and similar), which store Latin letters that only look
+  like Bangla through the font: "বাংলাদেশ ব্যাংক" extracts as "evsjv‡`k e¨vsK". Both
+  Bangla circulars in the evaluation are like this, so Bangla questions about them
+  fail. The fix is to detect Bijoy text during ingestion and convert it to Unicode; a
+  converter package exists (`bijoy-unicode`, MIT) but has not been added yet because it
+  is new and has a single maintainer.
+- **Not yet run against real services:** the Gemini integration (including the live
+  prompt-injection test, `RUN_LIVE_TESTS=1`) and the Docker images. See the residual
+  risks in [docs/security-audit.md](docs/security-audit.md).
 - **Documents can be wrong or adversarial.** Verification guarantees that every cited
   claim is quoted from the user's documents, not that the documents are true. A
   document that states something false, or that is written to steer the model, can
   still be quoted accurately.
 - **Citations show extracted text,** not the original page layout. Rendering page
-  images would need a PDF renderer running in the same sandbox as the parser; that is a
-  possible later addition.
+  images would need a PDF renderer running in the same sandbox as the parser.
 - **Scanned PDFs** without a text layer are rejected with a clear message; OCR is not
   supported yet.
-- **Legacy Bangla fonts.** Older Bangla documents typed in Bijoy-era fonts (for example
-  SutonnyMJ) store Latin letters that only look like Bangla through the font. Text
-  extracted from them is not real Bangla and will not match Bangla questions.
+- **Large documents crowd keyword search.** In the evaluation, the 122-page circular's
+  many generic passages sometimes outrank a short circular's exact answer. Real
+  embeddings reduce this; per-document diversity in re-ranking is a possible next step.
 - **Search filtering at scale.** pgvector 0.8 or newer is recommended so that filtered
   vector searches keep scanning until enough of the user's own passages are found
-  (the Docker image and Neon provide it); older versions fall back to a wider search.
+  (the Docker image and Neon provide it).
 - **Free-tier hosting.** Hosts sleep when idle, so the first request after a pause is
   slow, and an in-process worker sleeps with the API. Uploads above 4.5 MB on Vercel
   need the opt-in described above.
+- **Account features** such as password reset, email verification and multi-factor
+  authentication are not built.
 - Uploaded files are stored in Postgres. That suits free tiers (no shared disk between
   services) but would move to object storage at larger scale.
