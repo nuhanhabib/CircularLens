@@ -30,6 +30,7 @@ uploads/
 storage/
 *.log
 *.dump
+*.rdb
 *.sql.gz
 backups/
 

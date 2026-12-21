@@ -14,6 +14,10 @@ dependencies = [
     "email-validator==2.4.0",
     "argon2-cffi==25.1.0",
     "redis==8.2.1",
+    "pypdf==7.4.2",
+    "google-genai==3.12.0",
+    "pgvector==0.5.1",
+    "python-multipart==0.0.37",
 ]
 
 [dependency-groups]
@@ -45,7 +49,9 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
 ignore = ["S101"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S105", "S106"]
+"tests/**" = ["S105", "S106", "S608"]
+# Environment variables must be set before the application modules are imported.
+"tests/conftest.py" = ["E402"]
 "alembic/**" = ["E501"]
 
 [tool.mypy]
