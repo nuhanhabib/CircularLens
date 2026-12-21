@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  /* System fonts load instantly and need no third-party requests. Bengali glyphs fall
+     back to fonts that ship with Windows, macOS, Android and most Linux distributions. */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans Bengali", "Nirmala UI", "Bangla Sangam MN", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-brand-50: #eef6f6;
+  --color-brand-100: #d5e9ea;
+  --color-brand-600: #1f6f73;
+  --color-brand-700: #185a5d;
+  --color-brand-800: #134649;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
