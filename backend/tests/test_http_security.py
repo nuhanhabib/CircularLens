@@ -1,6 +1,7 @@
 import pytest
 from httpx import ASGITransport, AsyncClient
 from pydantic import ValidationError
+from starlette.requests import Request
 
 from app.core.client_ip import client_ip
 from app.core.config import Settings
@@ -71,6 +72,7 @@ def test_api_docs_are_disabled_in_production(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setenv("ENVIRONMENT", "production")
     monkeypatch.setenv("FRONTEND_ORIGIN", "https://circularlens.example")
     monkeypatch.setenv("COOKIE_SECURE", "true")
+    monkeypatch.setenv("PROXY_SHARED_SECRET", SECRET)
     production = create_app(Settings())  # type: ignore[call-arg]
 
     paths = {getattr(route, "path", "") for route in production.routes}
@@ -83,6 +85,7 @@ def test_api_docs_are_disabled_in_production(monkeypatch: pytest.MonkeyPatch) ->
     [
         ({"COOKIE_SECURE": "false"}, "COOKIE_SECURE"),
         ({"FRONTEND_ORIGIN": "http://circularlens.example"}, "https"),
+        ({"PROXY_SHARED_SECRET": "too-short"}, "PROXY_SHARED_SECRET"),
     ],
 )
 def test_unsafe_production_settings_are_refused(
@@ -91,6 +94,7 @@ def test_unsafe_production_settings_are_refused(
     monkeypatch.setenv("ENVIRONMENT", "production")
     monkeypatch.setenv("FRONTEND_ORIGIN", "https://circularlens.example")
     monkeypatch.setenv("COOKIE_SECURE", "true")
+    monkeypatch.setenv("PROXY_SHARED_SECRET", SECRET)
     for key, value in overrides.items():
         monkeypatch.setenv(key, value)
 
@@ -98,21 +102,62 @@ def test_unsafe_production_settings_are_refused(
         Settings()  # type: ignore[call-arg]
 
 
-class _FakeRequest:
-    def __init__(self, peer: str, forwarded: str | None) -> None:
-        self.client = type("Client", (), {"host": peer})()
-        self.headers = {"x-forwarded-for": forwarded} if forwarded else {}
+SECRET = "s" * 40
+
+
+def _request(peer: str, headers: dict[str, str]) -> Request:
+    scope = {
+        "type": "http",
+        "headers": [(k.lower().encode(), v.encode()) for k, v in headers.items()],
+        "client": (peer, 1234),
+    }
+    return Request(scope)
 
 
 @pytest.mark.parametrize(
-    ("hops", "forwarded", "expected"),
+    ("headers", "secret", "expected"),
     [
-        (0, "1.1.1.1", "10.0.0.1"),  # proxies not trusted: header ignored
-        (1, "6.6.6.6, 2.2.2.2", "2.2.2.2"),  # spoofed left entry ignored
-        (2, "6.6.6.6, 2.2.2.2, 3.3.3.3", "2.2.2.2"),
-        (2, "3.3.3.3", "10.0.0.1"),  # fewer entries than proxies: fall back to peer
+        # Forwarded headers are never trusted on their own.
+        ({"X-Forwarded-For": "6.6.6.6"}, None, "10.0.0.1"),
+        ({"X-Client-IP": "6.6.6.6"}, None, "10.0.0.1"),
+        ({"X-Client-IP": "6.6.6.6", "X-Proxy-Secret": "wrong"}, SECRET, "10.0.0.1"),
+        # Through the authenticated proxy the supplied client address is used.
+        ({"X-Client-IP": "203.0.113.9", "X-Proxy-Secret": SECRET}, SECRET, "203.0.113.9"),
+        ({"X-Client-IP": "not-an-ip", "X-Proxy-Secret": SECRET}, SECRET, "10.0.0.1"),
     ],
 )
-def test_client_ip_trusts_only_configured_proxies(hops: int, forwarded: str, expected: str) -> None:
-    request = _FakeRequest("10.0.0.1", forwarded)
-    assert client_ip(request, hops) == expected  # type: ignore[arg-type]
+def test_client_ip_trusts_only_the_authenticated_proxy(
+    headers: dict[str, str], secret: str | None, expected: str
+) -> None:
+    assert client_ip(_request("10.0.0.1", headers), secret) == expected
+
+
+@pytest.fixture
+def proxied_app(monkeypatch: pytest.MonkeyPatch, redis):  # type: ignore[no-untyped-def]
+    monkeypatch.setenv("PROXY_SHARED_SECRET", SECRET)
+    application = create_app(Settings())  # type: ignore[call-arg]
+    application.state.redis = redis
+    return application
+
+
+async def test_api_refuses_calls_that_bypass_the_frontend_proxy(proxied_app) -> None:  # type: ignore[no-untyped-def]
+    transport = ASGITransport(app=proxied_app)
+    origin = {"Origin": FRONTEND_ORIGIN}
+    async with AsyncClient(transport=transport, base_url="http://testserver", headers=origin) as c:
+        direct = await c.get("/api/auth/me")
+        health = await c.get("/api/health")
+        proxied = await c.get("/api/auth/me", headers={"X-Proxy-Secret": SECRET})
+
+    assert direct.status_code == 403
+    assert health.status_code == 200
+    assert proxied.status_code == 401  # reached the API; simply not signed in
+
+
+async def test_rate_limit_uses_proxy_supplied_client_ip(proxied_app, redis) -> None:  # type: ignore[no-untyped-def]
+    headers = {"Origin": FRONTEND_ORIGIN, "X-Proxy-Secret": SECRET, "X-Client-IP": "203.0.113.9"}
+    async with AsyncClient(
+        transport=ASGITransport(app=proxied_app), base_url="http://testserver", headers=headers
+    ) as c:
+        await c.post("/api/auth/login", json={"email": "a@example.com", "password": "x"})
+
+    assert await redis.exists("rl:login:ip:203.0.113.9")

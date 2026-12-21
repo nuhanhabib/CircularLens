@@ -23,7 +23,7 @@ async def register(
     limiter: Limiter,
     settings: AppSettings,
 ) -> UserOut:
-    ip = client_ip(request, settings.trusted_proxy_hops)
+    ip = client_ip(request, settings.proxy_secret)
     await _enforce(
         limiter, "register", ip, settings.register_max_attempts, settings.register_window_seconds
     )
@@ -50,7 +50,7 @@ async def login(
     limiter: Limiter,
     settings: AppSettings,
 ) -> UserOut:
-    ip = client_ip(request, settings.trusted_proxy_hops)
+    ip = client_ip(request, settings.proxy_secret)
     # Two buckets: per address stops one machine spraying many accounts, per email stops
     # a distributed attack on one account.
     for key in (f"ip:{ip}", f"email:{body.email}"):

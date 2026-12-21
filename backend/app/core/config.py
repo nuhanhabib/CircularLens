@@ -28,9 +28,9 @@ class Settings(BaseSettings):
     session_ttl_hours: int = Field(default=24 * 7, ge=1, le=24 * 30)
     cookie_secure: bool = True
 
-    # Number of reverse proxies in front of the API that append to X-Forwarded-For.
-    # 0 means the socket peer address is the client address.
-    trusted_proxy_hops: int = Field(default=0, ge=0, le=5)
+    # Shared with the frontend proxy. When set, every /api request except health checks
+    # must carry it, so the API cannot be called directly, bypassing the frontend.
+    proxy_shared_secret: SecretStr | None = None
 
     login_max_attempts: int = Field(default=10, ge=1)
     login_window_seconds: int = Field(default=15 * 60, ge=1)
@@ -40,6 +40,10 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
+
+    @property
+    def proxy_secret(self) -> str | None:
+        return self.proxy_shared_secret.get_secret_value() if self.proxy_shared_secret else None
 
     @property
     def sqlalchemy_url(self) -> str:
@@ -57,6 +61,9 @@ class Settings(BaseSettings):
                 raise ValueError("COOKIE_SECURE must be true in production")
             if not self.frontend_origin.startswith("https://"):
                 raise ValueError("FRONTEND_ORIGIN must use https in production")
+            secret = self.proxy_shared_secret
+            if secret is None or len(secret.get_secret_value()) < 32:
+                raise ValueError("PROXY_SHARED_SECRET of at least 32 characters is required")
         return self
 
 

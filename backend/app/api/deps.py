@@ -4,14 +4,21 @@ from fastapi import Depends, HTTPException, Request, status
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import Settings, get_settings
+from app.core.config import Settings
 from app.db.session import get_db
 from app.models import User, UserRole
 from app.services.auth import user_for_token
 from app.services.rate_limit import RateLimiter
 
+
+def get_app_settings(request: Request) -> Settings:
+    """The settings this app instance was built with (see create_app)."""
+    settings: Settings = request.app.state.settings
+    return settings
+
+
 DbSession = Annotated[AsyncSession, Depends(get_db)]
-AppSettings = Annotated[Settings, Depends(get_settings)]
+AppSettings = Annotated[Settings, Depends(get_app_settings)]
 
 
 def get_redis(request: Request) -> Redis:

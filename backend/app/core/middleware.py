@@ -7,6 +7,8 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.types import ASGIApp
 
+from app.core.client_ip import is_from_trusted_proxy
+
 logger = logging.getLogger("app.request")
 
 UNSAFE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
@@ -78,3 +80,21 @@ class OriginCheckMiddleware(BaseHTTPMiddleware):
         if referer is not None:
             return referer == self._allowed_origin or referer.startswith(self._allowed_origin + "/")
         return False
+
+
+class ProxySecretMiddleware(BaseHTTPMiddleware):
+    """Refuse API calls that did not come through the frontend proxy.
+
+    Health endpoints stay open so the hosting platform can probe the service.
+    """
+
+    def __init__(self, app: ASGIApp, *, secret: str) -> None:
+        super().__init__(app)
+        self._secret = secret
+
+    async def dispatch(self, request: Request, call_next: CallNext) -> Response:
+        path = request.url.path
+        is_guarded = path.startswith("/api/") and not path.startswith("/api/health")
+        if is_guarded and not is_from_trusted_proxy(request, self._secret):
+            return JSONResponse(status_code=403, content={"detail": "Forbidden."})
+        return await call_next(request)

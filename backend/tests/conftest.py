@@ -12,6 +12,7 @@ os.environ["ENVIRONMENT"] = "test"
 os.environ["FRONTEND_ORIGIN"] = "http://localhost:3000"
 os.environ["COOKIE_SECURE"] = "false"
 os.environ["LOGIN_MAX_ATTEMPTS"] = "5"
+os.environ.pop("PROXY_SHARED_SECRET", None)
 
 from collections.abc import AsyncIterator
 from pathlib import Path

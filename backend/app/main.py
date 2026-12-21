@@ -10,7 +10,11 @@ from redis.asyncio import Redis
 
 from app.api.routes import admin, auth, health
 from app.core.config import Settings, get_settings
-from app.core.middleware import OriginCheckMiddleware, SecurityHeadersMiddleware
+from app.core.middleware import (
+    OriginCheckMiddleware,
+    ProxySecretMiddleware,
+    SecurityHeadersMiddleware,
+)
 from app.db.session import get_engine
 
 
@@ -45,6 +49,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # Starlette runs the last-added middleware first, so this list reads inside-out.
     app.add_middleware(OriginCheckMiddleware, allowed_origin=settings.frontend_origin)
+    if settings.proxy_secret:
+        app.add_middleware(ProxySecretMiddleware, secret=settings.proxy_secret)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.frontend_origin],
@@ -55,6 +61,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_production)
 
+    app.state.settings = settings
     app.add_exception_handler(RequestValidationError, _validation_error_handler)
 
     for router in (health.router, auth.router, admin.router):
