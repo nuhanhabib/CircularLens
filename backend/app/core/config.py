@@ -5,6 +5,7 @@ from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Environment = Literal["development", "test", "production"]
+EmbeddingProviderName = Literal["gemini", "fake"]
 
 
 class Settings(BaseSettings):
@@ -37,6 +38,41 @@ class Settings(BaseSettings):
     register_max_attempts: int = Field(default=5, ge=1)
     register_window_seconds: int = Field(default=60 * 60, ge=1)
 
+    # Uploads. Next.js buffers at most ~10 MB of a proxied body by default, and Vercel
+    # needs VERCEL_SUPPORT_LARGE_REQUEST_BODY=1 above 4.5 MB (see docs/environment.md).
+    max_upload_mb: int = Field(default=10, ge=1, le=20)
+    max_pages: int = Field(default=500, ge=1, le=5000)
+    max_documents_per_user: int = Field(default=200, ge=1)
+    upload_max_attempts: int = Field(default=30, ge=1)
+    upload_window_seconds: int = Field(default=60 * 60, ge=1)
+
+    # PDF parsing runs in a separate process with these limits, so a hostile or broken
+    # file cannot hang or exhaust the service.
+    parse_timeout_seconds: int = Field(default=90, ge=5, le=600)
+    parse_memory_mb: int = Field(default=768, ge=128, le=4096)
+
+    # Embeddings. "fake" is a deterministic offline provider for tests and local work.
+    embedding_provider: EmbeddingProviderName | None = None
+    gemini_api_key: SecretStr | None = None
+    gemini_embedding_model: str = "gemini-embedding-001"
+    embedding_batch_size: int = Field(default=50, ge=1, le=100)
+
+    # Ingestion worker. On hosts without free background workers (Render free tier),
+    # run it inside the API process instead.
+    worker_in_process: bool = False
+    worker_sweep_seconds: int = Field(default=900, ge=10)
+    worker_max_attempts: int = Field(default=3, ge=1, le=10)
+
+    @property
+    def max_upload_bytes(self) -> int:
+        return self.max_upload_mb * 1024 * 1024
+
+    @property
+    def resolved_embedding_provider(self) -> EmbeddingProviderName:
+        if self.embedding_provider is not None:
+            return self.embedding_provider
+        return "gemini" if self.gemini_api_key else "fake"
+
     @property
     def is_production(self) -> bool:
         return self.environment == "production"
@@ -64,6 +100,8 @@ class Settings(BaseSettings):
             secret = self.proxy_shared_secret
             if secret is None or len(secret.get_secret_value()) < 32:
                 raise ValueError("PROXY_SHARED_SECRET of at least 32 characters is required")
+            if self.resolved_embedding_provider != "gemini" or not self.gemini_api_key:
+                raise ValueError("Production requires EMBEDDING_PROVIDER=gemini and GEMINI_API_KEY")
         return self
 
 
