@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import (
 )
 
 from app.core.config import get_settings
+from app.db import scope as _scope  # noqa: F401  (registers the RLS scoping hook)
 
 
 @lru_cache

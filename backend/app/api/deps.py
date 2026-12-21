@@ -5,6 +5,7 @@ from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings
+from app.db.scope import scope_to_user
 from app.db.session import get_db
 from app.models import User, UserRole
 from app.services.auth import user_for_token
@@ -38,6 +39,8 @@ async def get_current_user(request: Request, db: DbSession, settings: AppSetting
     user = await user_for_token(db, token) if token else None
     if user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="Not authenticated")
+    # From here on, this request's database work can only touch this user's rows.
+    await scope_to_user(db, user.id)
     return user
 
 
