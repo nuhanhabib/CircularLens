@@ -1,0 +1,671 @@
+{
+  "description": "Evaluation questions. 'expected' lists every acceptable source (document file and PDF page numbers, counted from 1 as citations show them). 'facts' are short strings of which at least one must appear in a correct answer; numbers are compared without commas or spaces and with Bangla digits read as ASCII. Categories: answerable (English question, English source), cross_lingual (Bangla question, English source), legacy_font (Bangla question whose source is a Bijoy-encoded PDF; a known limitation), not_found (the answer is in no document).",
+  "questions": [
+    {
+      "id": "fe04-arq-share",
+      "category": "answerable",
+      "question": "Up to what percentage of foreign currency receipts can be credited to an Agent's Retention Quota account?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "facts": [
+        "10 percent",
+        "10%"
+      ]
+    },
+    {
+      "id": "fe04-arq-who",
+      "category": "answerable",
+      "question": "Which businesses may open Agent's Retention Quota (ARQ) accounts?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "facts": [
+        "agents",
+        "trade facilitators"
+      ]
+    },
+    {
+      "id": "fe04-arq-membership",
+      "category": "answerable",
+      "question": "What trade association condition must a company meet to open an ARQ account?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "facts": [
+        "active members of trade associations",
+        "active member"
+      ]
+    },
+    {
+      "id": "health-limit",
+      "category": "answerable",
+      "question": "How much foreign exchange can authorized dealers release for medical treatment abroad?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "pages": [
+            12
+          ]
+        }
+      ],
+      "facts": [
+        "15000"
+      ]
+    },
+    {
+      "id": "fe17-previous-limit",
+      "category": "answerable",
+      "question": "What was the previous limit for foreign exchange for treatment abroad before it was enhanced in May 2025?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "facts": [
+        "10000"
+      ]
+    },
+    {
+      "id": "fe17-cash-notes",
+      "category": "answerable",
+      "question": "Within the medical treatment limit, how much can be released as US dollar notes?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "pages": [
+            12
+          ]
+        }
+      ],
+      "facts": [
+        "5000"
+      ]
+    },
+    {
+      "id": "fe17-payee",
+      "category": "answerable",
+      "question": "Where should remittances for treatment abroad preferably be sent?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "facts": [
+        "hospital",
+        "medical institution"
+      ]
+    },
+    {
+      "id": "fe27-loan-type",
+      "category": "answerable",
+      "question": "For what kind of loan can domestic banking units use OBU deposits as collateral?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "facts": [
+        "short term working capital"
+      ]
+    },
+    {
+      "id": "fe27-fees",
+      "category": "answerable",
+      "question": "Are any charges or fees payable for using OBU deposits as collateral?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "facts": [
+        "no charges",
+        "no charge",
+        "not payable",
+        "no fees"
+      ]
+    },
+    {
+      "id": "fe27-nrb-reporting",
+      "category": "answerable",
+      "question": "How should the liquidated value of NRB deposits used as collateral be reported?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "facts": [
+        "wage remittance"
+      ]
+    },
+    {
+      "id": "fe27-ib-accounts",
+      "category": "answerable",
+      "question": "Can balances in International Banking (IB) accounts held with OBUs be used as collateral?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "facts": [
+        "not be applicable",
+        "not applicable",
+        "shall not",
+        "cannot",
+        "not be used"
+      ]
+    },
+    {
+      "id": "fe27-non-nrb",
+      "category": "answerable",
+      "question": "How should the liquidated value of non-NRB deposits be reported?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "facts": [
+        "equity investment"
+      ]
+    },
+    {
+      "id": "fe34-validity",
+      "category": "answerable",
+      "question": "How long do the instructions of FE Circular No. 34 on loans and guarantees remain valid?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "facts": [
+        "one year"
+      ]
+    },
+    {
+      "id": "fe34-overdraft-period",
+      "category": "answerable",
+      "question": "For how long may authorized dealers give overdraft facilities to their branches and correspondents abroad?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "pages": [
+            4
+          ]
+        }
+      ],
+      "facts": [
+        "2 weeks",
+        "2(two) weeks",
+        "two weeks"
+      ]
+    },
+    {
+      "id": "fe34-nrb-home-loan",
+      "category": "answerable",
+      "question": "What is the maximum debt equity ratio for home loans in Taka to NRBs working abroad?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "facts": [
+        "75:25"
+      ]
+    },
+    {
+      "id": "fe34-appendix2-date",
+      "category": "answerable",
+      "question": "As of which date each year must the consolidated statement of local borrowing by foreign controlled companies be submitted?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "facts": [
+        "December 31",
+        "31 December"
+      ]
+    },
+    {
+      "id": "fe34-type-a",
+      "category": "answerable",
+      "question": "What is a Type A enterprise in a specialized zone?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "pages": [
+            14
+          ]
+        }
+      ],
+      "facts": [
+        "100 percent foreign owned",
+        "100% foreign owned"
+      ]
+    },
+    {
+      "id": "fe34-type-c",
+      "category": "answerable",
+      "question": "How is a Type C enterprise in an EPZ or economic zone defined?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "pages": [
+            14
+          ]
+        }
+      ],
+      "facts": [
+        "100 percent owned by Bangladeshi",
+        "Bangladeshi entrepreneurs"
+      ]
+    },
+    {
+      "id": "fe34-type-b-taka-loan",
+      "category": "answerable",
+      "question": "Up to what share of an encashed short term foreign currency loan can a Taka loan be granted to Type B enterprises?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "pages": [
+            15
+          ]
+        }
+      ],
+      "facts": [
+        "100 percent",
+        "100%",
+        "100 (hundred) percent"
+      ]
+    },
+    {
+      "id": "fe34-quarterly-report",
+      "category": "answerable",
+      "question": "Within how many days of the end of each quarter must the statement of foreign loans approved by BIDA or Bangladesh Bank be sent?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "pages": [
+            18
+          ]
+        }
+      ],
+      "facts": [
+        "15 days"
+      ]
+    },
+    {
+      "id": "fe37-travel-quota",
+      "category": "answerable",
+      "question": "How much foreign exchange can be released to a person for private travel abroad in a calendar year?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "pages": [
+            10
+          ]
+        }
+      ],
+      "facts": [
+        "12000"
+      ]
+    },
+    {
+      "id": "fe37-taka-cash",
+      "category": "answerable",
+      "question": "How much Bangladesh Taka in cash can an outgoing passenger carry each time?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "pages": [
+            10
+          ]
+        }
+      ],
+      "facts": [
+        "10000"
+      ]
+    },
+    {
+      "id": "fe37-foreign-nationals",
+      "category": "answerable",
+      "question": "Up to how much in foreign currency notes may authorized dealers issue to foreign nationals per person?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "pages": [
+            14
+          ]
+        }
+      ],
+      "facts": [
+        "5000"
+      ]
+    },
+    {
+      "id": "fe37-retain-in-hand",
+      "category": "answerable",
+      "question": "How much unspent foreign exchange may a returning resident retain in hand?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "pages": [
+            15
+          ]
+        }
+      ],
+      "facts": [
+        "10000"
+      ]
+    },
+    {
+      "id": "fe37-school-study",
+      "category": "answerable",
+      "question": "Is Bangladesh Bank's prior approval needed to release foreign exchange for students studying abroad at school level?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "pages": [
+            23
+          ]
+        }
+      ],
+      "facts": [
+        "prior approval"
+      ]
+    },
+    {
+      "id": "nbr-threshold",
+      "category": "answerable",
+      "question": "What is the tax-free income threshold for general individual taxpayers in the NBR guide?",
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "facts": [
+        "250000",
+        "2,50,000"
+      ]
+    },
+    {
+      "id": "nbr-war-wounded",
+      "category": "answerable",
+      "question": "What is the tax-free income threshold for gazetted war-wounded freedom fighters?",
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "facts": [
+        "425000",
+        "4,25,000"
+      ]
+    },
+    {
+      "id": "nbr-minimum-tax-dhaka",
+      "category": "answerable",
+      "question": "What is the minimum income tax for an individual living in the Dhaka or Chittagong City Corporation area?",
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "facts": [
+        "5000"
+      ]
+    },
+    {
+      "id": "nbr-minimum-tax-other-city",
+      "category": "answerable",
+      "question": "What is the minimum tax for individuals living in other city corporation areas?",
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "facts": [
+        "4000"
+      ]
+    },
+    {
+      "id": "nbr-ipo-rebate",
+      "category": "answerable",
+      "question": "What tax rebate does a non-publicly traded company get for transferring at least 20% of its shares through an IPO?",
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "pages": [
+            3
+          ]
+        }
+      ],
+      "facts": [
+        "10% rebate",
+        "10 percent",
+        "10%"
+      ]
+    },
+    {
+      "id": "nbr-daily-penalty",
+      "category": "answerable",
+      "question": "What further penalty applies for each day of continuing default in submitting a tax return?",
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "pages": [
+            5
+          ]
+        }
+      ],
+      "facts": [
+        "50"
+      ]
+    },
+    {
+      "id": "nbr-fake-tin",
+      "category": "answerable",
+      "question": "What penalty can be imposed for using a fake TIN?",
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "pages": [
+            5
+          ]
+        }
+      ],
+      "facts": [
+        "20000",
+        "20,000"
+      ]
+    },
+    {
+      "id": "bn-health-limit",
+      "category": "cross_lingual",
+      "question": "চিকিৎসার জন্য বিদেশ গেলে অনুমোদিত ডিলার কত ডলার পর্যন্ত বৈদেশিক মুদ্রা দিতে পারে?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "pages": [
+            12
+          ]
+        }
+      ],
+      "facts": [
+        "15000"
+      ]
+    },
+    {
+      "id": "bn-minimum-tax",
+      "category": "cross_lingual",
+      "question": "ঢাকা সিটি কর্পোরেশন এলাকায় বসবাসকারী ব্যক্তির ন্যূনতম আয়কর কত?",
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "facts": [
+        "5000"
+      ]
+    },
+    {
+      "id": "bn-arq-share",
+      "category": "cross_lingual",
+      "question": "এজেন্টস রিটেনশন কোটা হিসাবে বৈদেশিক মুদ্রা আয়ের কত শতাংশ জমা রাখা যায়?",
+      "expected": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "facts": [
+        "10"
+      ]
+    },
+    {
+      "id": "bn-rice-incentive",
+      "category": "legacy_font",
+      "question": "২০২৬-২৭ অর্থবছরে চাল রপ্তানিতে রপ্তানি প্রণোদনার হার কত?",
+      "expected": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "pages": [
+            3
+          ]
+        }
+      ],
+      "facts": [
+        "3.00",
+        "3%"
+      ]
+    },
+    {
+      "id": "bn-potato-incentive",
+      "category": "legacy_font",
+      "question": "আলু রপ্তানিতে রপ্তানি প্রণোদনার হার কত শতাংশ?",
+      "expected": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "facts": [
+        "10.00",
+        "10%"
+      ]
+    },
+    {
+      "id": "none-policy-rate",
+      "category": "not_found",
+      "question": "What is the current repo (policy) rate set by Bangladesh Bank?",
+      "expected": []
+    },
+    {
+      "id": "none-annual-leave",
+      "category": "not_found",
+      "question": "How many days of annual leave and maternity leave are employees entitled to?",
+      "expected": []
+    },
+    {
+      "id": "none-exchange-rate",
+      "category": "not_found",
+      "question": "What is today's exchange rate of the US dollar against the Taka?",
+      "expected": []
+    },
+    {
+      "id": "none-capital",
+      "category": "not_found",
+      "question": "What is the capital of France?",
+      "expected": []
+    },
+    {
+      "id": "none-bn-policy-rate",
+      "category": "not_found",
+      "question": "বাংলাদেশ ব্যাংকের বর্তমান রেপো রেট কত?",
+      "expected": []
+    }
+  ]
+}
