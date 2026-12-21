@@ -117,3 +117,21 @@ async def test_app_role_cannot_switch_off_row_level_security() -> None:
     async with get_sessionmaker()() as db:
         with pytest.raises(DBAPIError):
             await db.execute(text("ALTER TABLE chunks DISABLE ROW LEVEL SECURITY"))
+
+
+async def test_conversations_messages_and_usage_are_hidden_at_the_database(two_users, app) -> None:  # type: ignore[no-untyped-def]
+    from app.llm.answers import FakeAnswerProvider
+    from app.models import Conversation, Message, UsageDaily
+    from tests.conftest import ask, use_answer_provider
+
+    alice, _, _, alice_id, bob_id = two_users
+    use_answer_provider(app, FakeAnswerProvider())
+    await ask(alice, "What is the limit for remittance of education fees?")
+
+    for model in (Conversation, Message, UsageDaily):
+        async with get_sessionmaker()() as db:
+            await scope_to_user(db, bob_id)
+            assert await db.scalar(select(func.count()).select_from(model)) == 0
+        async with get_sessionmaker()() as db:
+            await scope_to_user(db, alice_id)
+            assert (await db.scalar(select(func.count()).select_from(model)) or 0) > 0

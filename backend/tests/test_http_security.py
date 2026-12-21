@@ -73,7 +73,7 @@ def test_api_docs_are_disabled_in_production(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setenv("FRONTEND_ORIGIN", "https://circularlens.example")
     monkeypatch.setenv("COOKIE_SECURE", "true")
     monkeypatch.setenv("PROXY_SHARED_SECRET", SECRET)
-    monkeypatch.setenv("EMBEDDING_PROVIDER", "gemini")
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
     monkeypatch.setenv("GEMINI_API_KEY", "test-key-not-real")
     production = create_app(Settings())  # type: ignore[call-arg]
 
@@ -88,7 +88,7 @@ def test_api_docs_are_disabled_in_production(monkeypatch: pytest.MonkeyPatch) ->
         ({"COOKIE_SECURE": "false"}, "COOKIE_SECURE"),
         ({"FRONTEND_ORIGIN": "http://circularlens.example"}, "https"),
         ({"PROXY_SHARED_SECRET": "too-short"}, "PROXY_SHARED_SECRET"),
-        ({"EMBEDDING_PROVIDER": "fake"}, "GEMINI_API_KEY"),
+        ({"LLM_PROVIDER": "fake"}, "GEMINI_API_KEY"),
     ],
 )
 def test_unsafe_production_settings_are_refused(
@@ -98,7 +98,7 @@ def test_unsafe_production_settings_are_refused(
     monkeypatch.setenv("FRONTEND_ORIGIN", "https://circularlens.example")
     monkeypatch.setenv("COOKIE_SECURE", "true")
     monkeypatch.setenv("PROXY_SHARED_SECRET", SECRET)
-    monkeypatch.setenv("EMBEDDING_PROVIDER", "gemini")
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
     monkeypatch.setenv("GEMINI_API_KEY", "test-key-not-real")
     for key, value in overrides.items():
         monkeypatch.setenv(key, value)
