@@ -18,11 +18,28 @@ files with placeholder values and nothing else; `.env` and `.env.*` are git-igno
 | `SESSION_TTL_HOURS` | no | `168` | Session lifetime (1 to 720 hours). |
 | `LOGIN_MAX_ATTEMPTS` / `LOGIN_WINDOW_SECONDS` | no | `10` / `900` | Login attempts allowed per client address and, separately, per email address within the window. |
 | `REGISTER_MAX_ATTEMPTS` / `REGISTER_WINDOW_SECONDS` | no | `5` / `3600` | Registrations allowed per client address within the window. |
+| `MAX_UPLOAD_MB` | no | `10` | Largest accepted PDF (1 to 20). Above 10, raise `proxyClientMaxBodySize` in `frontend/next.config.ts` to match; on Vercel anything above 4.5 MB also needs `VERCEL_SUPPORT_LARGE_REQUEST_BODY=1`. |
+| `MAX_PAGES` | no | `500` | Largest accepted page count. |
+| `MAX_DOCUMENTS_PER_USER` | no | `200` | Documents a user may keep. |
+| `UPLOAD_MAX_ATTEMPTS` / `UPLOAD_WINDOW_SECONDS` | no | `30` / `3600` | Uploads allowed per user within the window. |
+| `PARSE_TIMEOUT_SECONDS` | no | `90` | Wall-clock limit for reading one PDF. The parser runs in a child process that is killed at this limit. |
+| `PARSE_MEMORY_MB` | no | `768` | Memory limit of the parser process. |
+| `EMBEDDING_PROVIDER` | no | `gemini` if `GEMINI_API_KEY` is set, else `fake` | `gemini` or `fake`. `fake` gives deterministic offline vectors for tests and local work, with no semantic quality. Production requires `gemini`. |
+| `GEMINI_API_KEY` | production | | Google Gemini API key, from https://aistudio.google.com/apikey. Needed by whichever process runs the worker. |
+| `GEMINI_EMBEDDING_MODEL` | no | `gemini-embedding-001` | Embedding model. Vectors are stored at 768 dimensions; switching models means re-processing documents. |
+| `EMBEDDING_BATCH_SIZE` | no | `50` | Chunks per embedding request (1 to 100). |
+| `WORKER_IN_PROCESS` | no | `false` | Run the ingestion worker inside the API process. Use on hosts without free background workers (Render's free tier). Otherwise run `python -m app.worker` as its own service. |
+| `WORKER_SWEEP_SECONDS` | no | `900` | How often an idle worker checks the queue without a wake-up signal. Longer values let a serverless database (Neon) suspend when idle. |
+| `WORKER_MAX_ATTEMPTS` | no | `3` | Attempts before a document that keeps crashing its worker is marked failed. |
 | `LOG_LEVEL` | no | `INFO` | Python log level. |
 | `PORT` | no | `8000` | Listening port inside the container (Render and Railway inject this). |
 
-Production refuses to start unless `COOKIE_SECURE=true`, `FRONTEND_ORIGIN` uses https
-and `PROXY_SHARED_SECRET` is at least 32 characters long.
+Production refuses to start unless `COOKIE_SECURE=true`, `FRONTEND_ORIGIN` uses https,
+`PROXY_SHARED_SECRET` is at least 32 characters long and Gemini embeddings are
+configured.
+
+The worker (`python -m app.worker`) reads the same variables as the API; it needs
+`DATABASE_URL`, `REDIS_URL` and `GEMINI_API_KEY`.
 
 ## Web app (`frontend/`)
 
@@ -30,6 +47,7 @@ and `PROXY_SHARED_SECRET` is at least 32 characters long.
 | --- | --- | --- | --- |
 | `API_INTERNAL_URL` | yes, at build time | `http://localhost:8000` | Base URL of the API. Browser calls to `/api/*` are forwarded here. Rewrites are fixed when `next build` runs, so set this in the build environment (Vercel: Project Settings > Environment Variables). |
 | `PROXY_SHARED_SECRET` | production | | Same value as the API's. Added to forwarded API calls by `src/proxy.ts`; never sent to the browser. |
+| `VERCEL_SUPPORT_LARGE_REQUEST_BODY` | on Vercel, for uploads over 4.5 MB | | Set to `1` to raise Vercel's request body limit from 4.5 MB to 20 MiB. The proxy only edits headers, so it is unaffected by the body becoming unavailable to it. |
 | `VERCEL` | set by Vercel | | When `1`, the client address from Vercel's edge is passed to the API for per-address rate limiting. Vercel overwrites `X-Forwarded-For`, so the value cannot be forged; elsewhere it is not trusted. |
 
 ## Docker Compose (`.env` in the repository root)
@@ -40,7 +58,7 @@ and `PROXY_SHARED_SECRET` is at least 32 characters long.
 | `DB_OWNER_PASSWORD` | Password for `circularlens_owner`, which owns the schema and runs migrations. |
 | `DB_APP_PASSWORD` | Password for `circularlens_app`, which the API uses: row reads and writes only, no schema changes. |
 | `PROXY_SHARED_SECRET` | Passed to both the API and the web container. |
-| `GEMINI_API_KEY` | Reserved for ingestion and answering (Phase 2 onwards). |
+| `GEMINI_API_KEY` | Passed to the API and worker. Leave empty locally to use fake embeddings. |
 
 ## Tests
 

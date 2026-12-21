@@ -4,9 +4,9 @@ Ask questions about your own PDF documents (Bangladesh Bank circulars, NBR tax n
 company policies) in English or Bangla, and get answers that cite the exact page and
 passage they came from.
 
-> Status: Phase 1 of 4 is complete: repository, local stack, API and web skeletons,
-> database migrations, authentication and CI. Ingestion, retrieval, answering and
-> evaluation follow in later phases; sections below marked *Planned* describe that work.
+> Status: Phases 1 and 2 of 4 are complete: authentication, CI, and the ingestion
+> pipeline (upload, parsing, chunking, embedding, status tracking). Retrieval,
+> answering and evaluation follow; sections marked *Planned* describe that work.
 
 ## The problem
 
@@ -33,7 +33,7 @@ flowchart LR
         QA["Question answering"]
     end
 
-    Worker["Ingestion worker<br/>(Phase 2)"]
+    Worker["Ingestion worker"]
     PG[("PostgreSQL + pgvector<br/>(Neon)")]
     Redis[("Redis<br/>(Upstash)")]
     Gemini["Google Gemini API<br/>embeddings and answers"]
@@ -43,9 +43,10 @@ flowchart LR
     Proxy -->|"X-Proxy-Secret"| API
     Auth --> PG
     Auth -->|rate limits| Redis
-    Ingest -->|jobs| Redis
+    Ingest -->|"queued rows"| PG
+    Ingest -->|"wake-up signal"| Redis
     Redis --> Worker
-    Worker --> PG
+    Worker -->|"claim job, store chunks"| PG
     Worker --> Gemini
     QA --> PG
     QA --> Gemini
@@ -55,15 +56,40 @@ The browser only ever talks to the web app's origin. Calls to `/api/*` are forwa
 Next.js to the API, so the session cookie is first-party and can be `SameSite=Lax`, and
 the API never needs to accept cross-site requests.
 
-## How retrieval and citations work (Planned, Phases 2 and 3)
+## How ingestion works
 
-1. **Ingestion.** Each uploaded PDF is checked (type, size, page count), stored outside
-   any public path, and processed by a background worker: text is extracted page by page,
-   cleaned, and split into overlapping chunks that keep their page numbers. Each chunk is
-   embedded with Gemini and stored in pgvector alongside a full-text search vector.
-2. **Hybrid retrieval.** A question is matched two ways, by vector similarity and by
+1. **Upload.** The API accepts a PDF of up to 10 MB, checks its content (the `%PDF-`
+   header, not the name or declared type), rejects duplicates, and stores the bytes in
+   Postgres with status `queued`. The bytes are only ever parsed: no route serves them.
+2. **Queue.** The `documents` table is the job queue. Workers claim the oldest queued
+   row with `FOR UPDATE SKIP LOCKED`, so two workers never take the same document and a
+   job survives any restart. Redis carries only a wake-up signal; if that is lost, the
+   worker's periodic sweep still finds the job. A document whose worker died is claimed
+   again after a grace period, and marked failed after three attempts.
+3. **Parsing in a sandbox.** pypdf extracts text page by page in a separate child
+   process with a 90-second timeout and memory and CPU limits, so a malicious or broken
+   file can only take down that child. Password-protected, empty and oversized files
+   fail with a message the user can act on.
+4. **Cleaning.** Unicode is normalized (NFC, which matters for Bangla), invisible
+   characters are removed while the joiners Bangla needs are kept, words hyphenated
+   across lines are rejoined, and running headers, footers and page numbers (English or
+   Bangla) are dropped.
+5. **Chunking.** Each page is split into chunks of about 1,000 characters on sentence
+   boundaries (including the Bangla daari, "।"), with about 200 characters of overlap.
+   Chunks never cross a page, so every chunk has exactly one page number to cite.
+6. **Embedding and indexing.** Chunks are embedded with Gemini (`gemini-embedding-001`,
+   768 dimensions, `RETRIEVAL_DOCUMENT` task type) and stored in pgvector with an HNSW
+   index. Postgres also keeps a full-text search vector for each chunk (GIN index) and
+   the cleaned text of every page, for showing a citation in context.
+
+The library page shows each document's status (queued, processing, ready or failed,
+with the reason) and refreshes on its own while work is in progress.
+
+## How retrieval and citations work (Planned, Phase 3)
+
+1. **Hybrid retrieval.** A question is matched two ways, by vector similarity and by
    PostgreSQL full-text search, and the two ranked lists are merged and re-ranked.
-3. **Grounded answering.** Gemini receives only the top passages, marked as untrusted
+2. **Grounded answering.** Gemini receives only the top passages, marked as untrusted
    data, and must return JSON: the answer plus citations (document, page, quoted passage).
    The server validates that JSON and checks that each quote appears in the cited
    passage before anything reaches the user.
@@ -99,8 +125,10 @@ docker compose up --build
 ```
 
 Open http://localhost:3000. Compose starts Postgres (with pgvector), Redis, a one-off
-migration job, the API and the web app. Only the web app is published, and only on
-127.0.0.1.
+migration job, the API, the ingestion worker and the web app. Only the web app is
+published, and only on 127.0.0.1. Without `GEMINI_API_KEY` in `.env`, documents are
+indexed with offline fake embeddings, which is enough to try the flow but not for useful
+search.
 
 To create an admin account:
 
@@ -123,6 +151,7 @@ export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/circularlens
 export COOKIE_SECURE=false
 uv run alembic upgrade head
 uv run uvicorn app.main:app --reload --port 8000
+uv run python -m app.worker              # in another terminal (or set WORKER_IN_PROCESS=true)
 
 # Web app (second terminal)
 cd frontend
@@ -147,7 +176,7 @@ npm audit for the web app; and the Playwright suite against a live API and web a
 
 ## Security measures
 
-Implemented in Phase 1:
+Implemented so far:
 
 - **Passwords** are hashed with Argon2id. Login takes the same time for unknown accounts
   and returns the same message, so it cannot be used to discover registered emails.
@@ -157,11 +186,22 @@ Implemented in Phase 1:
 - **CSRF.** Besides `SameSite=Lax`, every state-changing request must carry an `Origin`
   (or `Referer`) that matches the frontend exactly.
 - **Rate limiting** in Redis: login per client address and per email; registration per
-  client address. If Redis is down these endpoints refuse requests (fail closed).
+  client address; uploads per user. If Redis is down these endpoints refuse requests (fail closed).
 - **Client addresses** come only from the frontend proxy, authenticated by a shared
   secret, because some hosts let callers forge `X-Forwarded-For`.
 - **The API is not publicly usable on its own.** In production every `/api` request
   except health checks must come through the frontend proxy.
+- **Per-user data isolation in the database.** Documents, files, page text and chunks
+  carry their owner's id and are protected by Postgres row-level security: every
+  transaction is scoped to the signed-in user, so even a query that forgot its
+  `WHERE user_id = ...` cannot return or change another user's rows. Application queries
+  filter by user as well. The test suite runs as a non-superuser role (superusers skip
+  these policies) and proves both layers: other users get 404s through the API, and
+  unfiltered queries see nothing at the database.
+- **Untrusted uploads.** Files are identified by content, limited in size (an oversized body is cut off as it streams in, rather than
+  being received in full first) and page count, parsed
+  in a resource-limited child process, never executed, and never served back by any
+  route. Stored filenames are reduced to a display name and never used as paths.
 - **Admin routes** are checked on the server (`require_admin`); the UI only hides links.
 - **Input validation** with Pydantic on every request body; unknown fields are rejected.
   Validation errors never echo submitted values (FastAPI's default does, which would
@@ -189,18 +229,25 @@ the final phase.
 
 | Component | Service | Notes |
 | --- | --- | --- |
-| Web app | Vercel | Root directory `frontend`. Set `API_INTERNAL_URL` and `PROXY_SHARED_SECRET`. |
-| API | Render (or Railway) | Docker service from `backend/Dockerfile`. Pre-deploy command `alembic upgrade head` with `MIGRATION_DATABASE_URL` set. Health check path `/api/health`. |
+| Web app | Vercel | Root directory `frontend`. Set `API_INTERNAL_URL`, `PROXY_SHARED_SECRET` and, for uploads over 4.5 MB, `VERCEL_SUPPORT_LARGE_REQUEST_BODY=1`. |
+| API | Render (or Railway) | Docker service from `backend/Dockerfile`. Pre-deploy command `alembic upgrade head` with `MIGRATION_DATABASE_URL` set. Health check path `/api/health`. Render's free tier has no background workers, so set `WORKER_IN_PROCESS=true`. |
 | Database | Neon | Enable pgvector by running `db/neon-roles.sql` as the owner after creating the `circularlens_app` role. |
 | Redis | Upstash | Use the `rediss://` URL. |
 
 ## Limitations and next steps
 
-- Phase 2: PDF upload with validation, background ingestion worker, chunking,
-  embeddings, ingestion status, and per-user isolation tests for documents and chunks.
 - Phase 3: hybrid retrieval, grounded JSON answers with server-side validation,
   prompt-injection tests, usage and cost tracking, and the chat interface with clickable
   citations.
 - Phase 4: evaluation harness and report, admin usage overview, final security audit.
-- Free-tier hosts sleep when idle, so the first request after a pause can be slow.
-- Scanned PDFs without a text layer are out of scope until OCR is added.
+- **Scanned PDFs** without a text layer are rejected with a clear message; OCR is not
+  supported yet.
+- **Legacy Bangla fonts.** Older Bangla documents typed in Bijoy-era fonts (for example
+  SutonnyMJ) store Latin letters that only look like Bangla through the font. Text
+  extracted from them is not real Bangla and will not match Bangla questions. Converting
+  that encoding is a possible later addition.
+- **Free-tier hosting.** Hosts sleep when idle, so the first request after a pause is
+  slow, and an in-process worker sleeps with the API. Uploads above 4.5 MB on Vercel
+  need the opt-in described above.
+- Uploaded files are stored in Postgres. That suits free tiers (no shared disk between
+  services) but would move to object storage at larger scale.
