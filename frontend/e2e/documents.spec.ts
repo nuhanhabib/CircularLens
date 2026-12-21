@@ -10,6 +10,8 @@ async function signUp(page: Page) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill("a long enough passphrase");
   await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page).toHaveURL(/\/chat$/);
+  await page.getByRole("link", { name: "Documents" }).click();
   await expect(page).toHaveURL(/\/documents$/);
 }
 
