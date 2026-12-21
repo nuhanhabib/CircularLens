@@ -15,6 +15,7 @@ export function AppHeader() {
   const [signingOut, setSigningOut] = useState(false);
 
   const links = [
+    { href: "/chat", label: "Ask" },
     { href: "/documents", label: "Documents" },
     ...(user.role === "admin" ? [{ href: "/admin", label: "Admin" }] : []),
   ];
@@ -32,7 +33,7 @@ export function AppHeader() {
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-6 px-4">
-        <Link href="/documents" className="text-base font-semibold tracking-tight text-brand-800">
+        <Link href="/chat" className="text-base font-semibold tracking-tight text-brand-800">
           CircularLens
         </Link>
         <nav aria-label="Main" className="flex gap-1">
