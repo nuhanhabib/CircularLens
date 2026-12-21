@@ -1,18 +1,38 @@
 import os
+from urllib.parse import urlsplit, urlunsplit
 
 # Settings are read at import time, so the test environment is configured first.
 os.environ.setdefault(
     "TEST_DATABASE_URL", "postgresql://postgres:postgres@127.0.0.1:5432/circularlens_test"
 )
-os.environ["DATABASE_URL"] = os.environ["TEST_DATABASE_URL"]
-os.environ.pop("MIGRATION_DATABASE_URL", None)
+TEST_APP_ROLE = "circularlens_test_app"
+
+
+def _with_credentials(url: str, user: str, password: str) -> str:
+    parts = urlsplit(url)
+    host = parts.hostname or "localhost"
+    netloc = f"{user}:{password}@{host}" + (f":{parts.port}" if parts.port else "")
+    return urlunsplit(parts._replace(netloc=netloc))
+
+
+# Migrations and test housekeeping run as the superuser. The application itself runs as
+# an ordinary role, as in production: superusers bypass row-level security, so testing
+# as one would hide exactly the bugs the isolation tests look for.
+SUPERUSER_URL = os.environ["TEST_DATABASE_URL"]
+os.environ["MIGRATION_DATABASE_URL"] = SUPERUSER_URL
+os.environ["DATABASE_URL"] = _with_credentials(SUPERUSER_URL, TEST_APP_ROLE, TEST_APP_ROLE)
 os.environ.setdefault("TEST_REDIS_URL", "redis://127.0.0.1:6379/15")
 os.environ["REDIS_URL"] = os.environ["TEST_REDIS_URL"]
 os.environ["ENVIRONMENT"] = "test"
 os.environ["FRONTEND_ORIGIN"] = "http://localhost:3000"
 os.environ["COOKIE_SECURE"] = "false"
 os.environ["LOGIN_MAX_ATTEMPTS"] = "5"
-os.environ.pop("PROXY_SHARED_SECRET", None)
+os.environ["UPLOAD_MAX_ATTEMPTS"] = "5"
+os.environ["MAX_UPLOAD_MB"] = "1"
+os.environ["EMBEDDING_PROVIDER"] = "fake"
+os.environ["PARSE_TIMEOUT_SECONDS"] = "20"
+for _name in ("PROXY_SHARED_SECRET", "GEMINI_API_KEY", "WORKER_IN_PROCESS"):
+    os.environ.pop(_name, None)
 
 from collections.abc import AsyncIterator
 from pathlib import Path
@@ -22,7 +42,6 @@ import pytest
 from alembic.config import Config
 from httpx import ASGITransport, AsyncClient
 from redis.asyncio import Redis
-from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from alembic import command
@@ -37,12 +56,34 @@ PASSWORD = "correct horse battery staple"
 
 
 def _ensure_test_database() -> None:
-    url = os.environ["DATABASE_URL"]
-    base, _, name = url.rpartition("/")
+    base, _, name = SUPERUSER_URL.rpartition("/")
     with psycopg.connect(f"{base}/postgres", autocommit=True) as conn:
         exists = conn.execute("SELECT 1 FROM pg_database WHERE datname = %s", (name,)).fetchone()
         if not exists:
             conn.execute(f'CREATE DATABASE "{name}"')
+        role = conn.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (TEST_APP_ROLE,))
+        if not role.fetchone():
+            conn.execute(
+                f"CREATE ROLE {TEST_APP_ROLE} LOGIN NOSUPERUSER NOBYPASSRLS "
+                f"PASSWORD '{TEST_APP_ROLE}'"
+            )
+
+
+def _grant_app_role() -> None:
+    with psycopg.connect(SUPERUSER_URL, autocommit=True) as conn:
+        conn.execute(f"GRANT USAGE ON SCHEMA public TO {TEST_APP_ROLE}")
+        conn.execute(
+            f"GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public "
+            f"TO {TEST_APP_ROLE}"
+        )
+        conn.execute(f"GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO {TEST_APP_ROLE}")
+
+
+def superuser_execute(sql: str, params: tuple[object, ...] = ()) -> list[tuple[object, ...]]:
+    """Run SQL outside the application's role and row-level security."""
+    with psycopg.connect(SUPERUSER_URL, autocommit=True) as conn:
+        cursor = conn.execute(sql, params)
+        return cursor.fetchall() if cursor.description else []
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -51,6 +92,7 @@ def _migrated_database() -> None:
     config = Config(str(BACKEND_DIR / "alembic.ini"))
     command.downgrade(config, "base")
     command.upgrade(config, "head")
+    _grant_app_role()
 
 
 @pytest.fixture(scope="session")
@@ -64,9 +106,7 @@ async def redis() -> AsyncIterator[Redis]:
 async def _clean_state(redis: Redis) -> AsyncIterator[None]:
     yield
     await redis.flushdb()
-    async with get_sessionmaker()() as db:
-        await db.execute(text("TRUNCATE users CASCADE"))
-        await db.commit()
+    superuser_execute("TRUNCATE users CASCADE")
 
 
 @pytest.fixture
@@ -128,3 +168,27 @@ async def admin_client(make_client, db: AsyncSession) -> AsyncClient:  # type: i
     )
     assert response.status_code == 200
     return c  # type: ignore[no-any-return]
+
+
+@pytest.fixture
+def pipeline():  # type: ignore[no-untyped-def]
+    from app.core.config import get_settings
+    from app.ingestion.pipeline import IngestionPipeline
+    from app.llm.embeddings import FakeEmbeddingProvider
+
+    return IngestionPipeline(get_sessionmaker(), get_settings(), FakeEmbeddingProvider())
+
+
+async def upload(
+    client: AsyncClient, data: bytes, filename: str = "circular.pdf", expect: int = 202
+) -> dict:  # type: ignore[type-arg]
+    response = await client.post(
+        "/api/documents", files={"file": (filename, data, "application/pdf")}
+    )
+    assert response.status_code == expect, response.text
+    return response.json()  # type: ignore[no-any-return]
+
+
+async def drain(pipeline) -> None:  # type: ignore[no-untyped-def]
+    while await pipeline.run_once():
+        pass
