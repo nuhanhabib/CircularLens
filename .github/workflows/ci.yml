@@ -113,8 +113,10 @@ jobs:
       COOKIE_SECURE: "false"
       PROXY_SHARED_SECRET: ci-only-proxy-secret-not-used-anywhere-else
       API_INTERNAL_URL: http://127.0.0.1:8000
-      EMBEDDING_PROVIDER: fake
+      LLM_PROVIDER: fake
       WORKER_IN_PROCESS: "true"
+      # Every end-to-end test signs up a new user from the same address.
+      REGISTER_MAX_ATTEMPTS: "50"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
