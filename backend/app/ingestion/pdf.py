@@ -40,8 +40,9 @@ PageReader = Callable[[bytes, int], list[str]]
 
 
 def extract_pages(data: bytes, limits: ParseLimits) -> list[str]:
-    """Return the raw text of each page, in order. Raises PdfError."""
-    return run_isolated(_read_pages, data, limits)
+    """Return the text of each page, in order, with legacy Bijoy-encoded Bangla
+    converted to Unicode. Raises PdfError."""
+    return run_isolated(_read_and_convert_pages, data, limits)
 
 
 def run_isolated(reader: PageReader, data: bytes, limits: ParseLimits) -> list[str]:
@@ -93,6 +94,12 @@ def _apply_resource_limits(limits: ParseLimits) -> None:
     resource.setrlimit(resource.RLIMIT_AS, (memory, memory))
     cpu = limits.timeout_seconds + 5
     resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu))
+
+
+def _read_and_convert_pages(data: bytes, max_pages: int) -> list[str]:
+    from app.ingestion.legacy_bangla import convert_page  # imported in the child only
+
+    return [convert_page(page) for page in _read_pages(data, max_pages)]
 
 
 def _read_pages(data: bytes, max_pages: int) -> list[str]:

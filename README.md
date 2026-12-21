@@ -71,14 +71,21 @@ the API never needs to accept cross-site requests.
    process with a 90-second timeout and memory and CPU limits, so a malicious or broken
    file can only take down that child. Password-protected, empty and oversized files
    fail with a message the user can act on.
-4. **Cleaning.** Unicode is normalized (NFC, which matters for Bangla), invisible
+4. **Legacy Bangla fonts.** Many Bangla documents, including current Bangladesh Bank
+   circulars, are typed in Bijoy-era fonts (SutonnyMJ and similar) that draw Bangla
+   shapes over Latin letters, so their text extracts as "evsjv‡`k e¨vsK" instead of
+   "বাংলাদেশ ব্যাংক". Each page is checked with `bijoy-unicode`'s detector and, only
+   when it is confidently Bijoy, converted to Unicode; English words on such pages are
+   kept, and English pages are never touched (checked on all 186 pages of the
+   English evaluation documents). The conversion runs inside the same sandboxed process.
+5. **Cleaning.** Unicode is normalized (NFC, which matters for Bangla), invisible
    characters are removed while the joiners Bangla needs are kept, words hyphenated
    across lines are rejoined, and running headers, footers and page numbers (English or
    Bangla) are dropped.
-5. **Chunking.** Each page is split into chunks of about 1,000 characters on sentence
+6. **Chunking.** Each page is split into chunks of about 1,000 characters on sentence
    boundaries (including the Bangla daari, "।"), with about 200 characters of overlap.
    Chunks never cross a page, so every chunk has exactly one page number to cite.
-6. **Embedding and indexing.** Chunks are embedded with Gemini (`gemini-embedding-001`,
+7. **Embedding and indexing.** Chunks are embedded with Gemini (`gemini-embedding-001`,
    768 dimensions, `RETRIEVAL_DOCUMENT` task type) and stored in pgvector with an HNSW
    index. Postgres also keeps a full-text search vector for each chunk (GIN index) and
    the cleaned text of every page, for showing a citation in context.
@@ -133,7 +140,7 @@ answer must contain:
 | --- | --- | --- |
 | answerable | 32 | English questions answered by English documents |
 | cross_lingual | 3 | Bangla questions answered by English documents |
-| legacy_font | 2 | Bangla questions answered by Bangla PDFs typed in a legacy Bijoy font |
+| legacy_font | 2 | Bangla questions answered by Bangla PDFs typed in a legacy Bijoy font (converted at ingestion) |
 | not_found | 5 | questions whose answer is in no document |
 
 Reported metrics: retrieval hit rate (an expected page is among the passages sent to
@@ -161,12 +168,12 @@ quality.
 
 | Metric | Offline baseline | With Gemini |
 | --- | --- | --- |
-| Retrieval hit rate | 89% (English questions: 94%) | run `LLM_PROVIDER=gemini` |
-| Citation accuracy | 73% (English questions: 84%) | |
-| Citation precision | 84% | |
+| Retrieval hit rate | 86% (English questions: 94%) | run `LLM_PROVIDER=gemini` |
+| Citation accuracy | 76% (English questions: 84%) | |
+| Citation precision | 80% | |
 | Key-fact accuracy | 43% | |
 | "Not found" correctness | 60% | |
-| False "not found" rate | 14% (all on Bangla questions) | |
+| False "not found" rate | 5% | |
 
 What the baseline already shows:
 
@@ -175,10 +182,15 @@ What the baseline already shows:
   sentences in the 122-page circular.
 - **Every citation shown is verified.** Wrong citations come from the stand-in
   answerer picking the wrong sentence, not from invented sources.
-- **Bangla currently depends on real embeddings,** and Bangla Bangladesh Bank
-  circulars are often typed in a legacy Bijoy font, which extracts as Latin letters
-  (see Limitations). The evaluation measures this separately so that improvements show
-  up.
+- **Legacy-font Bangla circulars are now usable.** Before conversion, every question
+  about them came back "not found"; now both are answered from the right circular
+  (the false "not found" rate fell from 14% to 5%). The stand-in answerer then quotes
+  the rate table's heading rather than the row with the figure, which a real model
+  reads correctly, so the key-fact score for these needs the Gemini run.
+- **Bangla questions about English documents need real embeddings.** The stand-in has
+  no cross-language understanding, and now that the Bangla circulars are real Bangla,
+  it prefers them for Bangla questions. Gemini's multilingual embeddings are what this
+  category measures.
 
 ## Repository layout
 
@@ -329,13 +341,11 @@ required items pass.
 
 ## Limitations and next steps
 
-- **Legacy Bangla fonts.** Many Bangla Bangladesh Bank circulars are typed in
-  Bijoy-era fonts (SutonnyMJ and similar), which store Latin letters that only look
-  like Bangla through the font: "বাংলাদেশ ব্যাংক" extracts as "evsjv‡`k e¨vsK". Both
-  Bangla circulars in the evaluation are like this, so Bangla questions about them
-  fail. The fix is to detect Bijoy text during ingestion and convert it to Unicode; a
-  converter package exists (`bijoy-unicode`, MIT) but has not been added yet because it
-  is new and has a single maintainer.
+- **Legacy Bangla conversion depends on one young package.** `bijoy-unicode` (MIT,
+  pure Python, no dependencies) is pinned to an exact, hash-checked version and runs in
+  the parser sandbox, but it is new and has a single maintainer; review its changes
+  before upgrading. Rare conjuncts may convert imperfectly, and pages that mix Bijoy
+  and Unicode Bangla are left as they are.
 - **Not yet run against real services:** the Gemini integration (including the live
   prompt-injection test, `RUN_LIVE_TESTS=1`) and the Docker images. See the residual
   risks in [docs/security-audit.md](docs/security-audit.md).

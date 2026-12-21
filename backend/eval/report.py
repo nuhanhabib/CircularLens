@@ -9,7 +9,7 @@ from eval.scoring import QuestionResult, Summary, summarize
 CATEGORY_NOTES = {
     "answerable": "English question, English source",
     "cross_lingual": "Bangla question, English source",
-    "legacy_font": "Bangla question, source in a legacy Bijoy-font PDF (known limitation)",
+    "legacy_font": "Bangla question, source in a legacy Bijoy-font PDF converted at ingestion",
     "not_found": "answer is in no document",
 }
 

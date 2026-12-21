@@ -1,6 +1,6 @@
 # CircularLens evaluation report
 
-- Date: 2026-12-21 11:38 UTC (commit `b3906ab`)
+- Date: 2026-12-21 11:51 UTC (commit `be2d2d1`)
 - Model provider: `fake`; embeddings `fake-hash-embedding`; answers `fake-extractive-answer`
 - Retrieval: 30 candidates per search, 8 passages sent to the model
 - Questions: 42 (37 with an expected source, 5 without); errors: 0
@@ -11,22 +11,22 @@
 
 | Metric | Result | Meaning |
 | --- | --- | --- |
-| Retrieval hit rate | 89% | an expected page is among the passages sent to the model |
-| Citation accuracy | 73% | the answer cites an expected document and page (unanswered counts as a miss) |
-| Citation precision | 84% | share of all citations given that point at an expected page |
+| Retrieval hit rate | 86% | an expected page is among the passages sent to the model |
+| Citation accuracy | 76% | the answer cites an expected document and page (unanswered counts as a miss) |
+| Citation precision | 80% | share of all citations given that point at an expected page |
 | Key-fact accuracy | 43% | the answer contains the expected figure or phrase |
 | "Not found" correctness | 60% | questions with no answer in the documents were answered "not found" |
-| False "not found" rate | 14% | answerable questions wrongly answered "not found" |
+| False "not found" rate | 5% | answerable questions wrongly answered "not found" |
 
-Mean time per question: 0.02 s. Tokens used by questions: 92,701.
+Mean time per question: 0.01 s. Tokens used by questions: 95,145.
 
 ## By category
 
 | Category | Questions | Retrieval hit | Citation accuracy | Key facts | Not-found correct |
 | --- | --- | --- | --- | --- | --- |
 | answerable (English question, English source) | 32 | 94% | 84% | 50% | n/a |
-| cross_lingual (Bangla question, English source) | 3 | 33% | 0% | 0% | n/a |
-| legacy_font (Bangla question, source in a legacy Bijoy-font PDF (known limitation)) | 2 | 100% | 0% | 0% | n/a |
+| cross_lingual (Bangla question, English source) | 3 | 0% | 0% | 0% | n/a |
+| legacy_font (Bangla question, source in a legacy Bijoy-font PDF converted at ingestion) | 2 | 100% | 50% | 0% | n/a |
 | not_found (answer is in no document) | 5 | n/a | n/a | n/a | 60% |
 
 ## Documents
@@ -78,11 +78,11 @@ Mean time per question: 0.02 s. Tokens used by questions: 92,701.
 | nbr-ipo-rebate | answerable | answered | yes | yes | yes |
 | nbr-daily-penalty | answerable | answered | yes | yes | no |
 | nbr-fake-tin | answerable | answered | yes | yes | yes |
-| bn-health-limit | cross_lingual | not_found | yes | no | no |
+| bn-health-limit | cross_lingual | answered | no | no | no |
 | bn-minimum-tax | cross_lingual | not_found | no | no | no |
 | bn-arq-share | cross_lingual | not_found | no | no | no |
-| bn-rice-incentive | legacy_font | not_found | yes | no | no |
-| bn-potato-incentive | legacy_font | not_found | yes | no | no |
+| bn-rice-incentive | legacy_font | answered | yes | no | no |
+| bn-potato-incentive | legacy_font | answered | yes | yes | no |
 | none-policy-rate | not_found | wrong (answered) | - | - | - |
 | none-annual-leave | not_found | correct | - | - | - |
 | none-exchange-rate | not_found | wrong (answered) | - | - | - |
