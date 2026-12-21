@@ -1,0 +1,2622 @@
+{
+  "meta": {
+    "date": "2026-12-21 11:38 UTC",
+    "commit": "b3906ab",
+    "provider": "fake",
+    "embedding_model": "fake-hash-embedding",
+    "answer_model": "fake-extractive-answer",
+    "retrieval_candidates": 30,
+    "answer_passages": 8
+  },
+  "documents": [
+    {
+      "file": "bb-fe-circular-04-2025.pdf",
+      "status": "ready",
+      "pages": 1,
+      "chunks": 3,
+      "error": null,
+      "seconds": 0.7
+    },
+    {
+      "file": "bb-fe-circular-17-2025.pdf",
+      "status": "ready",
+      "pages": 1,
+      "chunks": 2,
+      "error": null,
+      "seconds": 0.7
+    },
+    {
+      "file": "bb-fe-circular-27-2025.pdf",
+      "status": "ready",
+      "pages": 2,
+      "chunks": 5,
+      "error": null,
+      "seconds": 0.7
+    },
+    {
+      "file": "bb-fe-circular-34-2025.pdf",
+      "status": "ready",
+      "pages": 27,
+      "chunks": 83,
+      "error": null,
+      "seconds": 1.2
+    },
+    {
+      "file": "bb-fe-circular-37-2025.pdf",
+      "status": "ready",
+      "pages": 122,
+      "chunks": 313,
+      "error": null,
+      "seconds": 2.4
+    },
+    {
+      "file": "nbr-income-tax-at-a-glance.pdf",
+      "status": "ready",
+      "pages": 33,
+      "chunks": 74,
+      "error": null,
+      "seconds": 1.9
+    },
+    {
+      "file": "bb-fepd1-circular-17-2026-bn.pdf",
+      "status": "ready",
+      "pages": 3,
+      "chunks": 9,
+      "error": null,
+      "seconds": 0.8
+    },
+    {
+      "file": "bb-brpd-circular-02-2025-bn.pdf",
+      "status": "ready",
+      "pages": 2,
+      "chunks": 6,
+      "error": null,
+      "seconds": 0.8
+    }
+  ],
+  "summary": {
+    "questions": 42,
+    "with_source": 37,
+    "without_source": 5,
+    "retrieval_hit_rate": 0.8918918918918919,
+    "answer_rate": 0.8648648648648649,
+    "citation_accuracy": 0.7297297297297297,
+    "citation_precision": 0.84375,
+    "fact_accuracy": 0.43243243243243246,
+    "not_found_correctness": 0.6,
+    "false_not_found_rate": 0.13513513513513514,
+    "errors": 0,
+    "mean_seconds": 0.015812549714285393,
+    "total_tokens": 92701
+  },
+  "results": [
+    {
+      "id": "fe04-arq-share",
+      "category": "answerable",
+      "question": "Up to what percentage of foreign currency receipts can be credited to an Agent's Retention Quota account?",
+      "status": "answered",
+      "answer": "04 Date: January 13, 2025 All Authorized Dealers in Foreign Exchange in Bangladesh Dear Sirs, Retention of foreign currency in Agent’s Retention Quota accounts In terms of section iv, chapter 13 of the Guidelines for Foreign Exchange Transactions (GFET)-2018, Vol-1, merchandise exporters and service exporters are entitled to retain permissible portion of their repatriated export proceeds in Exporter’s Retention Quota (ERQ) accounts. [1]",
+      "facts": [
+        "10 percent",
+        "10%"
+      ],
+      "seconds": 0.02471351600001981,
+      "tokens": 2411,
+      "expected": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 7
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 4
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "fe04-arq-who",
+      "category": "answerable",
+      "question": "Which businesses may open Agent's Retention Quota (ARQ) accounts?",
+      "status": "answered",
+      "answer": "To meet bonafide needs, it has been decided that such companies/firms can open and maintain foreign currency accounts with Authorized Dealers (ADs) in the name of Agent’s Retention Quota (ARQ), subject to [1]",
+      "facts": [
+        "agents",
+        "trade facilitators"
+      ],
+      "seconds": 0.01382310700000744,
+      "tokens": 2360,
+      "expected": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 65
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 21
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 65
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 65
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "fe04-arq-membership",
+      "category": "answerable",
+      "question": "What trade association condition must a company meet to open an ARQ account?",
+      "status": "answered",
+      "answer": "(b) Premia collected on Taka policies must be credited to the insurance company's resident account. [1]",
+      "facts": [
+        "active members of trade associations",
+        "active member"
+      ],
+      "seconds": 0.015093876000037199,
+      "tokens": 2321,
+      "expected": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 115
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 113
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 64
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 71
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 112
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 60
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 49
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 4
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 60
+        }
+      ],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "health-limit",
+      "category": "answerable",
+      "question": "How much foreign exchange can authorized dealers release for medical treatment abroad?",
+      "status": "answered",
+      "answer": "17 Date: May 12, 2025 All Authorized Dealers in Foreign Exchange in Bangladesh Dear Sir, Release of foreign exchange for travel on health ground Please refer to paragraph 2, chapter 12 of the Guidelines for Foreign Exchange Transactions-2018, Vol-1 (GFET) in terms of which Authorized Dealers (ADs) are allowed to release 10,000 US dollar or equivalent on account of treatment abroad. [1]",
+      "facts": [
+        "15000"
+      ],
+      "seconds": 0.017953191000060542,
+      "tokens": 2380,
+      "expected": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 12
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "fe17-previous-limit",
+      "category": "answerable",
+      "question": "What was the previous limit for foreign exchange for treatment abroad before it was enhanced in May 2025?",
+      "status": "answered",
+      "answer": "17 Date: May 12, 2025 All Authorized Dealers in Foreign Exchange in Bangladesh Dear Sir, Release of foreign exchange for travel on health ground Please refer to paragraph 2, chapter 12 of the Guidelines for Foreign Exchange Transactions-2018, Vol-1 (GFET) in terms of which Authorized Dealers (ADs) are allowed to release 10,000 US dollar or equivalent on account of treatment abroad. [1]",
+      "facts": [
+        "10000"
+      ],
+      "seconds": 0.01866431000007651,
+      "tokens": 2467,
+      "expected": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe17-cash-notes",
+      "category": "answerable",
+      "question": "Within the medical treatment limit, how much can be released as US dollar notes?",
+      "status": "answered",
+      "answer": "As usual, foreign exchange in the form of US dollar notes may be released up to 5,000 within the limit. [1]",
+      "facts": [
+        "5000"
+      ],
+      "seconds": 0.014402421000113463,
+      "tokens": 2082,
+      "expected": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 12
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 66
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 12
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 118
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 122
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 8
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 22
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe17-payee",
+      "category": "answerable",
+      "question": "Where should remittances for treatment abroad preferably be sent?",
+      "status": "answered",
+      "answer": "(b) Loans for bonafide purposes: Banks can extend loans to NRBs for bonafide purposes on banker-customer relations, subject to observance of the following instructions: (i) NRB-borrowers should be regular remitters through official channels; (ii) The loan amount shall be up to the requirements or 10.00 (Ten) Lac Taka, whichever is lower; (iii) Repayments of the loan need to be settled out of inward remittances sent by borrowers working abroad; (ⅳ) Banks shall adhere to applicable credit norms, prudential regulations, customers' due diligence, etc, as usual. [1]",
+      "facts": [
+        "hospital",
+        "medical institution"
+      ],
+      "seconds": 0.014997459999904095,
+      "tokens": 2542,
+      "expected": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 5
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 28
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 3
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 17
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 48
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 36
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        }
+      ],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "fe27-loan-type",
+      "category": "answerable",
+      "question": "For what kind of loan can domestic banking units use OBU deposits as collateral?",
+      "status": "answered",
+      "answer": "To facilitate financing activities, it has been decided that OBUs may allow foreign currency deposits of non-resident account-holders for use by their domestic banking units (DBUs) as collateral against financing to resident companies/firms and individuals. [1]",
+      "facts": [
+        "short term working capital"
+      ],
+      "seconds": 0.014494799000203784,
+      "tokens": 2372,
+      "expected": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 72
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 10
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 27
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 45
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "fe27-fees",
+      "category": "answerable",
+      "question": "Are any charges or fees payable for using OBU deposits as collateral?",
+      "status": "answered",
+      "answer": "(d) There will be no charges/fees payable for the respective collateral. [1]",
+      "facts": [
+        "no charges",
+        "no charge",
+        "not payable",
+        "no fees"
+      ],
+      "seconds": 0.01423117700005605,
+      "tokens": 2284,
+      "expected": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 29
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 72
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 7
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 3
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 27
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 68
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe27-nrb-reporting",
+      "category": "answerable",
+      "question": "How should the liquidated value of NRB deposits used as collateral be reported?",
+      "status": "answered",
+      "answer": "(b) DBUs shall report the liquidated value as wage remittances in case of NRB-deposits used as collateral for respective lending. [1]",
+      "facts": [
+        "wage remittance"
+      ],
+      "seconds": 0.01362680400006866,
+      "tokens": 2204,
+      "expected": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 32
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 48
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 30
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 17
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 115
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe27-ib-accounts",
+      "category": "answerable",
+      "question": "Can balances in International Banking (IB) accounts held with OBUs be used as collateral?",
+      "status": "answered",
+      "answer": "The facility to use deposit fund as collateral shall not be applicable for balances of International Banking (IB) accounts maintained with OBUs as per Section 13(1) of the Offshore Banking Act, 2024. [1]",
+      "facts": [
+        "not be applicable",
+        "not applicable",
+        "shall not",
+        "cannot",
+        "not be used"
+      ],
+      "seconds": 0.01522811399991042,
+      "tokens": 2307,
+      "expected": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 65
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 66
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 65
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 21
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 36
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe27-non-nrb",
+      "category": "answerable",
+      "question": "How should the liquidated value of non-NRB deposits be reported?",
+      "status": "answered",
+      "answer": "(c) For non-NRB deposits, the liquidated value should be reported as equity investment in terms of chapter 9 of the Guidelines for Foreign Exchange Transactions-2018, Vol.-1 (GFET). [1]",
+      "facts": [
+        "equity investment"
+      ],
+      "seconds": 0.014469267000094987,
+      "tokens": 2228,
+      "expected": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 35
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 32
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 48
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 30
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 17
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 12
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe34-validity",
+      "category": "answerable",
+      "question": "How long do the instructions of FE Circular No. 34 on loans and guarantees remain valid?",
+      "status": "answered",
+      "answer": "Foreign Exchange Policy Department Bangladesh Bank Head Office Dhaka www.bb.org.bd FE Circular No.34 Date: September 02, 2025 All Authorized Dealers in Foreign Exchange in Bangladesh Dear Sirs, Foreign exchange regulations regarding loans, overdrafts, guarantees, and external borrowings Foreign exchange transactions on loans, overdrafts and guarantees are regulated by the Foreign Exchange Regulation Act (FER), 1947 and subsequent circulars issued there under. [1]",
+      "facts": [
+        "one year"
+      ],
+      "seconds": 0.016355827999859684,
+      "tokens": 2329,
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 37
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 4
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 2
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "fe34-overdraft-period",
+      "category": "answerable",
+      "question": "For how long may authorized dealers give overdraft facilities to their branches and correspondents abroad?",
+      "status": "answered",
+      "answer": "Loans and overdrafts to non-resident bank branches and correspondents Authorized Dealers (ADs) may provide short term credit facilities for a period not exceeding 2(two) weeks to their branches and correspondents abroad only by way of overdrafts arising in the latters' non-resident Taka accounts, if any, on account of negotiation of Letters of Credit (LCs) opened by them for import from Bangladesh. [1]",
+      "facts": [
+        "2 weeks",
+        "2(two) weeks",
+        "two weeks"
+      ],
+      "seconds": 0.015162600999929055,
+      "tokens": 2389,
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 4
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 4
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 47
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 22
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 28
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 28
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 17
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 4
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe34-nrb-home-loan",
+      "category": "answerable",
+      "question": "What is the maximum debt equity ratio for home loans in Taka to NRBs working abroad?",
+      "status": "answered",
+      "answer": "(6) Taka loans to NRBs working abroad (a) Home loans: ADs may extend mortgage loans in Taka to NRBs working abroad for the purpose of housing in Bangladesh subject to observance of the existing guidelines of Prudential Regulations for Consumer Financing (Regulation for Housing finance) issued by Banking Regulation and Policy Department, and the following instructions: (i) The housing finance facility shall be provided to NRBs at a maximum debt equity ratio of 75:25. [1]",
+      "facts": [
+        "75:25"
+      ],
+      "seconds": 0.01632758499999909,
+      "tokens": 2496,
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 5
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 5
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 5
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 23
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 60
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe34-appendix2-date",
+      "category": "answerable",
+      "question": "As of which date each year must the consolidated statement of local borrowing by foreign controlled companies be submitted?",
+      "status": "answered",
+      "answer": "(5) Head Offices/Principal offices of ADs are also required to submit a consolidated statement Appendix-2 as of December 31 each year showing local borrowing facilities allowed to foreign or foreign controlled companies in Bangladesh to the Director (FEID), Foreign Exchange Investment Department, Bangladesh Bank, Head Office, Dhaka. [1]",
+      "facts": [
+        "December 31",
+        "31 December"
+      ],
+      "seconds": 0.01951700599988726,
+      "tokens": 2291,
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 22
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 18
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 3
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 27
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 18
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 11
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe34-type-a",
+      "category": "answerable",
+      "question": "What is a Type A enterprise in a specialized zone?",
+      "status": "answered",
+      "answer": "Discounting of accepted usance bills of specialized zone enterprises (Type A and B) Balances in Non-resident Foreign Currency Deposit (NFCD) accounts may be utilized for discounting usance bills drawn by Type A and Type B enterprises of specialized zones as per paragraph 34 of FE Circular 31, dated July 31, 2025. [1]",
+      "facts": [
+        "100 percent foreign owned",
+        "100% foreign owned"
+      ],
+      "seconds": 0.012772007999956259,
+      "tokens": 2404,
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 16
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 113
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 30
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "fe34-type-c",
+      "category": "answerable",
+      "question": "How is a Type C enterprise in an EPZ or economic zone defined?",
+      "status": "answered",
+      "answer": "[Sec 52P] Any person, being a corporation, body or authority established by or under any law including any company or enterprise owned, controlled or managed by it, or a company registered under ‡Kv¤úvbx AvBb, 1994 (1994 m‡bi 18 bs AvBb), any Nongovernment Organization registered with N.G.O Affairs Bureau or any university or medical college or dental college or engineering college 5% Dhaka-Zone- 4, Dhaka. [1]",
+      "facts": [
+        "100 percent owned by Bangladeshi",
+        "Bangladeshi entrepreneurs"
+      ],
+      "seconds": 0.013018702999943343,
+      "tokens": 2404,
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 12
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 16
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 7
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 14
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 7
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 113
+        }
+      ],
+      "cited": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 12
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "fe34-type-b-taka-loan",
+      "category": "answerable",
+      "question": "Up to what share of an encashed short term foreign currency loan can a Taka loan be granted to Type B enterprises?",
+      "status": "answered",
+      "answer": "Taka loans to Type B enterprises Taka loan may be granted to Type B enterprises in specialized zones upto 100 (hundred) percent of short term foreign currency loan brought in and encashed to Taka. [1]",
+      "facts": [
+        "100 percent",
+        "100%",
+        "100 (hundred) percent"
+      ],
+      "seconds": 0.018393917999901532,
+      "tokens": 2267,
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe34-quarterly-report",
+      "category": "answerable",
+      "question": "Within how many days of the end of each quarter must the statement of foreign loans approved by BIDA or Bangladesh Bank be sent?",
+      "status": "answered",
+      "answer": "The Concerned AD bank through their respective head office will have to submit a consolidated quarterly statement of all foreign loans (with providing specific information and comment on utilisation of each loan separately) received by their client under the title of 'The Quarterly Statement of Foreign Loan approved by BIDA/Bangladesh Bank to Director (FEID), Foreign Exchange Investment Department, Bangladesh Bank through e-mail (gm.feid@bb.org.bd) in the prescribed format (Appendix-4) within 15 days of the end of the each quarter of a year. [1]",
+      "facts": [
+        "15 days"
+      ],
+      "seconds": 0.02134939799998392,
+      "tokens": 2509,
+      "expected": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 18
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 18
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 7
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 41
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 36
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 11
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 18
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 5
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 18
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe37-travel-quota",
+      "category": "answerable",
+      "question": "How much foreign exchange can be released to a person for private travel abroad in a calendar year?",
+      "status": "answered",
+      "answer": "(1) Business travel quota entitlements for exporters, manufacturers for domestic markets and importers will be as under: (a) Exporters, importers and producers for the local market will be entitled to foreign exchange quota for travel abroad @ USD 400 per diem, subject to limits of USD 4,000 per trip and USD 10,000 over a calendar year. [1]",
+      "facts": [
+        "12000"
+      ],
+      "seconds": 0.01888938499996584,
+      "tokens": 2340,
+      "expected": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 12
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 13
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 14
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "fe37-taka-cash",
+      "category": "answerable",
+      "question": "How much Bangladesh Taka in cash can an outgoing passenger carry each time?",
+      "status": "answered",
+      "answer": "Irrespective of foreign exchange entitlement, the outgoing passenger is permitted to take up to Bangladesh Taka 10,000 in cash at each time. [1]",
+      "facts": [
+        "10000"
+      ],
+      "seconds": 0.018537895000008575,
+      "tokens": 2199,
+      "expected": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 60
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 60
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 5
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 62
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 7
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 7
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 4
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe37-foreign-nationals",
+      "category": "answerable",
+      "question": "Up to how much in foreign currency notes may authorized dealers issue to foreign nationals per person?",
+      "status": "answered",
+      "answer": "Issue of foreign exchange currency notes (1) Issue of foreign currency notes to foreign nationals ADs may issue foreign currency notes up to USD 5,000 per person against surrender of equivalent amounts in other foreign currencies. [1]",
+      "facts": [
+        "5000"
+      ],
+      "seconds": 0.018981535000193617,
+      "tokens": 2379,
+      "expected": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 14
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 14
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 11
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 14
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "fe37-retain-in-hand",
+      "category": "answerable",
+      "question": "How much unspent foreign exchange may a returning resident retain in hand?",
+      "status": "answered",
+      "answer": "Disposal of unspent foreign exchange by returning residents Attention of all persons granted foreign exchange for travel should be drawn to sub-section (3) of Section 4 of the FER Act, 1947. [1]",
+      "facts": [
+        "10000"
+      ],
+      "seconds": 0.017538120999915918,
+      "tokens": 2342,
+      "expected": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 15
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 14
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 15
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "fe37-school-study",
+      "category": "answerable",
+      "question": "Is Bangladesh Bank's prior approval needed to release foreign exchange for students studying abroad at school level?",
+      "status": "answered",
+      "answer": "Release of foreign exchange for study abroad (1) Prior approval of Bangladesh Bank is required to release foreign exchange for study of Bangladeshi students abroad at school level. [1]",
+      "facts": [
+        "prior approval"
+      ],
+      "seconds": 0.024744929000007687,
+      "tokens": 2402,
+      "expected": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 23
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 23
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 47
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 23
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "nbr-threshold",
+      "category": "answerable",
+      "question": "What is the tax-free income threshold for general individual taxpayers in the NBR guide?",
+      "status": "answered",
+      "answer": "30,00,000/- 25% On balance amount 30%  For retarded taxpayers, tax free income threshold limit is TK.3,75,000/-. [1]",
+      "facts": [
+        "250000",
+        "2,50,000"
+      ],
+      "seconds": 0.0156796219998796,
+      "tokens": 2248,
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 21
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 4
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 47
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 35
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 52
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 19
+        }
+      ],
+      "cited": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "nbr-war-wounded",
+      "category": "answerable",
+      "question": "What is the tax-free income threshold for gazetted war-wounded freedom fighters?",
+      "status": "answered",
+      "answer": " For gazetted war-wounded freedom fighters, tax free income threshold limit is Tk. [1]",
+      "facts": [
+        "425000",
+        "4,25,000"
+      ],
+      "seconds": 0.015683018000117954,
+      "tokens": 2180,
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 1
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 4
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 24
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 21
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 5
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 4
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 35
+        }
+      ],
+      "cited": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "nbr-minimum-tax-dhaka",
+      "category": "answerable",
+      "question": "What is the minimum income tax for an individual living in the Dhaka or Chittagong City Corporation area?",
+      "status": "answered",
+      "answer": " Minimum tax for any individual assessee living in Dhaka and Chittagong City Corporation area is Tk. [1]",
+      "facts": [
+        "5000"
+      ],
+      "seconds": 0.015894703000185473,
+      "tokens": 1979,
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 26
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 10
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 19
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 30
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 4
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 11
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 33
+        }
+      ],
+      "cited": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "nbr-minimum-tax-other-city",
+      "category": "answerable",
+      "question": "What is the minimum tax for individuals living in other city corporation areas?",
+      "status": "answered",
+      "answer": " Minimum tax for any individual assessee living in Dhaka and Chittagong City Corporation area is Tk. [1]",
+      "facts": [
+        "4000"
+      ],
+      "seconds": 0.015603147999854627,
+      "tokens": 2172,
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 27
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 23
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 24
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 31
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 11
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 33
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 30
+        }
+      ],
+      "cited": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "nbr-ipo-rebate",
+      "category": "answerable",
+      "question": "What tax rebate does a non-publicly traded company get for transferring at least 20% of its shares through an IPO?",
+      "status": "answered",
+      "answer": "(v) Cigarette manufacturing company/Others 45% (vi) Mobile Phone Operator Company 45% (vii) Publicly traded mobile company 40% If any non-publicly traded company transfers minimum of 20% shares of its paid-up capital through IPO (Initial Public Offering) it would get 10% rebate on total tax in the year of transfer. [1]",
+      "facts": [
+        "10% rebate",
+        "10 percent",
+        "10%"
+      ],
+      "seconds": 0.020048081999902934,
+      "tokens": 2434,
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 3
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 3
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 27
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 21
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 22
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 3
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 27
+        }
+      ],
+      "cited": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 3
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "nbr-daily-penalty",
+      "category": "answerable",
+      "question": "What further penalty applies for each day of continuing default in submitting a tax return?",
+      "status": "answered",
+      "answer": "In case of a continuing default by any type of assessee, a further penalty of Tk. [1]",
+      "facts": [
+        "50"
+      ],
+      "seconds": 0.01563327600001685,
+      "tokens": 2344,
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 5
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 5
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 24
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 5
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 1
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 24
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 18
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 13
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 30
+        }
+      ],
+      "cited": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 5
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": false
+    },
+    {
+      "id": "nbr-fake-tin",
+      "category": "answerable",
+      "question": "What penalty can be imposed for using a fake TIN?",
+      "status": "answered",
+      "answer": "(10) Consequences of using fake TIN: DCT can impose a penalty not exceeding TK.20,000/- For continuous use of fake TIN deliberately- 3 years imprisonment, up to TK. [1]",
+      "facts": [
+        "20000",
+        "20,000"
+      ],
+      "seconds": 0.014048152999976082,
+      "tokens": 2239,
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 5
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 5
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 110
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 5
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 22
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 7
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 110
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 16
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 113
+        }
+      ],
+      "cited": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 5
+        }
+      ],
+      "retrieval_hit": true,
+      "citation_correct": true,
+      "fact_correct": true
+    },
+    {
+      "id": "bn-health-limit",
+      "category": "cross_lingual",
+      "question": "চিকিৎসার জন্য বিদেশ গেলে অনুমোদিত ডিলার কত ডলার পর্যন্ত বৈদেশিক মুদ্রা দিতে পারে?",
+      "status": "not_found",
+      "answer": "আপনার নথিতে এর উত্তর পাওয়া যায়নি।",
+      "facts": [
+        "15000"
+      ],
+      "seconds": 0.01300097199987249,
+      "tokens": 1585,
+      "expected": [
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 12
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 27
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 48
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 12
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 30
+        }
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "bn-minimum-tax",
+      "category": "cross_lingual",
+      "question": "ঢাকা সিটি কর্পোরেশন এলাকায় বসবাসকারী ব্যক্তির ন্যূনতম আয়কর কত?",
+      "status": "not_found",
+      "answer": "আপনার নথিতে এর উত্তর পাওয়া যায়নি।",
+      "facts": [
+        "5000"
+      ],
+      "seconds": 0.011238328000217734,
+      "tokens": 1587,
+      "expected": [
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 19
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 107
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        },
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        }
+      ],
+      "cited": [],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "bn-arq-share",
+      "category": "cross_lingual",
+      "question": "এজেন্টস রিটেনশন কোটা হিসাবে বৈদেশিক মুদ্রা আয়ের কত শতাংশ জমা রাখা যায়?",
+      "status": "not_found",
+      "answer": "আপনার নথিতে এর উত্তর পাওয়া যায়নি।",
+      "facts": [
+        "10"
+      ],
+      "seconds": 0.011616517999982534,
+      "tokens": 1613,
+      "expected": [
+        {
+          "file": "bb-fe-circular-04-2025.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 107
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 71
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 27
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 65
+        }
+      ],
+      "cited": [],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "bn-rice-incentive",
+      "category": "legacy_font",
+      "question": "২০২৬-২৭ অর্থবছরে চাল রপ্তানিতে রপ্তানি প্রণোদনার হার কত?",
+      "status": "not_found",
+      "answer": "আপনার নথিতে এর উত্তর পাওয়া যায়নি।",
+      "facts": [
+        "3.00",
+        "3%"
+      ],
+      "seconds": 0.012069185999962428,
+      "tokens": 1916,
+      "expected": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 29
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 29
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 48
+        }
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "bn-potato-incentive",
+      "category": "legacy_font",
+      "question": "আলু রপ্তানিতে রপ্তানি প্রণোদনার হার কত শতাংশ?",
+      "status": "not_found",
+      "answer": "আপনার নথিতে এর উত্তর পাওয়া যায়নি।",
+      "facts": [
+        "10.00",
+        "10%"
+      ],
+      "seconds": 0.011861226999826613,
+      "tokens": 1877,
+      "expected": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 29
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 29
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 4
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        }
+      ],
+      "cited": [],
+      "retrieval_hit": true,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "none-policy-rate",
+      "category": "not_found",
+      "question": "What is the current repo (policy) rate set by Bangladesh Bank?",
+      "status": "answered",
+      "answer": "Remittance facility may also be allowed for premia payments provided: (a) The foreign currency policy abroad was taken while the policy- holder was resident abroad; (b) Nominee or assignee of the policy is a resident; (c) The holder furnishes undertaking that the proceeds of the policy will be received in Bangladesh through normal banking channel; (d) Declaration is furnished by the applicant as per proforma at Appendix-17; (e) ADs shall keep note of maturity date of the policy and inform Bangladesh Bank about nonrepatriation of proceeds of the policy at maturity immediately in any such case. [1]",
+      "facts": [],
+      "seconds": 0.016999172999931034,
+      "tokens": 2382,
+      "expected": [],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 61
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 7
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 19
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 8
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 41
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 13
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 43
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 7
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 61
+        }
+      ],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "none-annual-leave",
+      "category": "not_found",
+      "question": "How many days of annual leave and maternity leave are employees entitled to?",
+      "status": "not_found",
+      "answer": "Not found in your documents.",
+      "facts": [],
+      "seconds": 0.013095264000185125,
+      "tokens": 1896,
+      "expected": [],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 21
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 21
+        },
+        {
+          "file": "nbr-income-tax-at-a-glance.pdf",
+          "page": 5
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 10
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 29
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 38
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 48
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 22
+        }
+      ],
+      "cited": [],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "none-exchange-rate",
+      "category": "not_found",
+      "question": "What is today's exchange rate of the US dollar against the Taka?",
+      "status": "answered",
+      "answer": "(4) Remittance of dividend should be approved in Taka first and be effected after converting the Taka into equivalent foreign exchange at the rate ruling on the date of remittance. [1]",
+      "facts": [],
+      "seconds": 0.015848642000037216,
+      "tokens": 2219,
+      "expected": [],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 24
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 35
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 11
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 10
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 111
+        },
+        {
+          "file": "bb-fe-circular-17-2025.pdf",
+          "page": 1
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 19
+        }
+      ],
+      "cited": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 35
+        }
+      ],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "none-capital",
+      "category": "not_found",
+      "question": "What is the capital of France?",
+      "status": "not_found",
+      "answer": "Not found in your documents.",
+      "facts": [],
+      "seconds": 0.01160030200003348,
+      "tokens": 2065,
+      "expected": [],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 32
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 17
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 33
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 28
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 17
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 15
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 11
+        }
+      ],
+      "cited": [],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "fact_correct": false
+    },
+    {
+      "id": "none-bn-policy-rate",
+      "category": "not_found",
+      "question": "বাংলাদেশ ব্যাংকের বর্তমান রেপো রেট কত?",
+      "status": "not_found",
+      "answer": "আপনার নথিতে এর উত্তর পাওয়া যায়নি।",
+      "facts": [],
+      "seconds": 0.010920519999899625,
+      "tokens": 1256,
+      "expected": [],
+      "retrieved": [
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 25
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 107
+        },
+        {
+          "file": "bb-fepd1-circular-17-2026-bn.pdf",
+          "page": 3
+        },
+        {
+          "file": "bb-fe-circular-34-2025.pdf",
+          "page": 6
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 48
+        },
+        {
+          "file": "bb-fe-circular-27-2025.pdf",
+          "page": 2
+        },
+        {
+          "file": "bb-fe-circular-37-2025.pdf",
+          "page": 30
+        }
+      ],
+      "cited": [],
+      "retrieval_hit": false,
+      "citation_correct": false,
+      "fact_correct": false
+    }
+  ]
+}
